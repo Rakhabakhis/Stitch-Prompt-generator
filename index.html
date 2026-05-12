@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Generate optimized prompts for Google Stitch AI UI prototyping tool">
+  <title>Stitch Prompt Generator</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-brand">
+        <div class="header-logo">⚡</div>
+        <div>
+          <div class="header-title">Stitch Prompt Generator</div>
+          <div class="header-subtitle">Generate optimized prompts for Google Stitch</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="main-content">
+
+      <!-- ============ INPUT PANEL (LEFT) ============ -->
+      <div class="panel input-panel">
+        <div class="panel-header">
+          <span class="panel-title">⚙️ Configuration</span>
+          <button class="btn-multipage-toggle" id="btn-multipage-toggle">📑 Multi-Page Flow</button>
+        </div>
+
+        <!-- Presets -->
+        <div class="presets-section">
+          <div class="presets-grid">
+            <button class="preset-btn" data-preset="saas-landing">🚀 SaaS Landing</button>
+            <button class="preset-btn" data-preset="ecommerce-product">🛒 E-commerce</button>
+            <button class="preset-btn" data-preset="portfolio">🎨 Portfolio</button>
+            <button class="preset-btn" data-preset="dashboard">📊 Dashboard</button>
+            <button class="preset-btn" data-preset="mobile-app">📱 Mobile App</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Form -->
+        <div class="form-section">
+
+          <!-- Page Type & Industry -->
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label"><span class="emoji">📄</span> Jenis Halaman</label>
+              <select id="page-type">
+                <option value="landing-page">Landing Page</option>
+                <option value="dashboard">Dashboard</option>
+                <option value="e-commerce">E-commerce</option>
+                <option value="portfolio">Portfolio</option>
+                <option value="blog">Blog / Article</option>
+                <option value="login">Login / Auth</option>
+                <option value="pricing">Pricing</option>
+                <option value="about">About</option>
+                <option value="contact">Contact</option>
+                <option value="mobile-app">Mobile App</option>
+                <option value="custom">Custom</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label"><span class="emoji">🏢</span> Industri</label>
+              <select id="industry">
+                <option value="tech-saas">Tech / SaaS</option>
+                <option value="e-commerce">E-commerce</option>
+                <option value="healthcare">Healthcare</option>
+                <option value="education">Education</option>
+                <option value="finance">Finance</option>
+                <option value="creative">Creative / Agency</option>
+                <option value="fnb">Food &amp; Beverage</option>
+                <option value="custom">Custom / Other</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Platform -->
+          <div class="form-group">
+            <label class="form-label"><span class="emoji">💻</span> Platform</label>
+            <div class="toggle-group" id="platform-toggle">
+              <button class="toggle-btn active" data-value="desktop">🖥 Desktop</button>
+              <button class="toggle-btn" data-value="mobile">📱 Mobile</button>
+              <button class="toggle-btn" data-value="tablet">📋 Tablet</button>
+              <button class="toggle-btn" data-value="responsive">🔄 Responsive</button>
+            </div>
+          </div>
+
+          <!-- Design Concept -->
+          <div class="form-group">
+            <label class="form-label"><span class="emoji">✨</span> Konsep Desain</label>
+            <div class="chip-container">
+              <button class="chip selected" data-group="concept" data-value="minimalist">Minimalist</button>
+              <button class="chip" data-group="concept" data-value="glassmorphism">Glassmorphism</button>
+              <button class="chip" data-group="concept" data-value="neubrutalism">Neubrutalism</button>
+              <button class="chip" data-group="concept" data-value="corporate">Corporate</button>
+              <button class="chip" data-group="concept" data-value="playful">Playful</button>
+              <button class="chip" data-group="concept" data-value="elegant">Elegant</button>
+              <button class="chip" data-group="concept" data-value="futuristic">Futuristic</button>
+              <button class="chip" data-group="concept" data-value="retro">Retro</button>
+            </div>
+            <!-- Color Recommendation Panel -->
+            <div class="color-recommendation-panel" id="color-recommendation-panel">
+              <p class="rec-empty">Pilih konsep desain untuk melihat rekomendasi palet warna</p>
+            </div>
+          </div>
+
+          <!-- Theme Colors -->
+          <div class="form-group">
+            <label class="form-label"><span class="emoji">🎨</span> Tema Warna</label>
+            <div class="theme-presets">
+              <button class="theme-preset active" data-theme="midnight">
+                <span class="theme-dot" style="background:#6C5CE7"></span> Midnight
+              </button>
+              <button class="theme-preset" data-theme="aurora">
+                <span class="theme-dot" style="background:#00b894"></span> Aurora
+              </button>
+              <button class="theme-preset" data-theme="sunset">
+                <span class="theme-dot" style="background:#e17055"></span> Sunset
+              </button>
+              <button class="theme-preset" data-theme="ocean">
+                <span class="theme-dot" style="background:#0984e3"></span> Ocean
+              </button>
+              <button class="theme-preset" data-theme="snow">
+                <span class="theme-dot" style="background:#dfe6e9"></span> Snow
+              </button>
+              <button class="theme-preset" data-theme="forest">
+                <span class="theme-dot" style="background:#00b894"></span> Forest
+              </button>
+            </div>
+            <div class="color-inputs">
+              <div class="color-field">
+                <input type="color" id="color-primary" value="#6C5CE7">
+                <span class="color-field-label">Primary</span>
+              </div>
+              <div class="color-field">
+                <input type="color" id="color-secondary" value="#00cec9">
+                <span class="color-field-label">Secondary</span>
+              </div>
+              <div class="color-field">
+                <input type="color" id="color-accent" value="#fd79a8">
+                <span class="color-field-label">Accent</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Framework & Typography -->
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label"><span class="emoji">🔧</span> Framework</label>
+              <select id="framework">
+                <option value="html-css">HTML / CSS</option>
+                <option value="tailwind">Tailwind CSS</option>
+                <option value="react">React</option>
+                <option value="vue">Vue.js</option>
+                <option value="angular">Angular</option>
+                <option value="flutter">Flutter</option>
+                <option value="swiftui">SwiftUI</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label"><span class="emoji">🔤</span> Typography</label>
+              <select id="typography">
+                <option value="sans-modern">Sans-serif Modern</option>
+                <option value="serif-classic">Serif Classic</option>
+                <option value="mono-tech">Monospace Tech</option>
+                <option value="mixed">Mixed</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Components -->
+          <div class="form-group">
+            <div class="comp-label-row">
+              <label class="form-label"><span class="emoji">🧩</span> Komponen UI</label>
+              <button class="btn-suggest" id="btn-suggest-components">✦ Auto-suggest</button>
+            </div>
+            <div class="checkbox-grid">
+              <div class="checkbox-item checked" data-value="navbar">
+                <span class="check-icon"></span> Navbar
+              </div>
+              <div class="checkbox-item checked" data-value="hero">
+                <span class="check-icon"></span> Hero Section
+              </div>
+              <div class="checkbox-item" data-value="features">
+                <span class="check-icon"></span> Features
+              </div>
+              <div class="checkbox-item" data-value="pricing">
+                <span class="check-icon"></span> Pricing
+              </div>
+              <div class="checkbox-item" data-value="cta">
+                <span class="check-icon"></span> CTA Section
+              </div>
+              <div class="checkbox-item checked" data-value="footer">
+                <span class="check-icon"></span> Footer
+              </div>
+              <div class="checkbox-item" data-value="card-grid">
+                <span class="check-icon"></span> Card Grid
+              </div>
+              <div class="checkbox-item" data-value="sidebar">
+                <span class="check-icon"></span> Sidebar
+              </div>
+              <div class="checkbox-item" data-value="form">
+                <span class="check-icon"></span> Form
+              </div>
+              <div class="checkbox-item" data-value="modal">
+                <span class="check-icon"></span> Modal
+              </div>
+              <div class="checkbox-item" data-value="chart">
+                <span class="check-icon"></span> Chart / Data
+              </div>
+              <div class="checkbox-item" data-value="testimonials">
+                <span class="check-icon"></span> Testimonials
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Tone Selector -->
+          <div class="form-group">
+            <label class="form-label"><span class="emoji">🎭</span> Gaya Instruksi Prompt</label>
+            <div class="tone-group">
+              <button class="tone-btn active" data-tone="formal">
+                <span class="tone-icon">📋</span>
+                <span class="tone-label">Formal</span>
+                <span class="tone-desc">Profesional &amp; terstruktur</span>
+              </button>
+              <button class="tone-btn" data-tone="creative">
+                <span class="tone-icon">🎨</span>
+                <span class="tone-label">Creative</span>
+                <span class="tone-desc">Imajinatif &amp; ekspresif</span>
+              </button>
+              <button class="tone-btn" data-tone="technical">
+                <span class="tone-icon">⚙️</span>
+                <span class="tone-label">Technical</span>
+                <span class="tone-desc">Presisi &amp; spesifikasi</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Extra Description -->
+          <div class="form-group">
+            <label class="form-label"><span class="emoji">📝</span> Deskripsi Tambahan</label>
+            <textarea id="extra-desc" placeholder="Deskripsikan detail spesifik yang Anda inginkan... (contoh: untuk startup fintech, tema gelap dengan animasi halus)"></textarea>
+          </div>
+
+          <!-- Prompt Quality Score -->
+          <div class="prompt-score-section">
+            <div class="prompt-score-header">
+              <span class="prompt-score-title">⚡ Kualitas Prompt</span>
+              <div class="prompt-score-meta">
+                <span class="prompt-score-badge" id="prompt-score-label">Minimal</span>
+                <span class="prompt-score-pct" id="prompt-score-text">0%</span>
+              </div>
+            </div>
+            <div class="prompt-score-track">
+              <div class="prompt-score-fill" id="prompt-score-fill"></div>
+            </div>
+          </div>
+
+          <!-- Generate — single button slot, JS swaps text/action -->
+          <div class="generate-section">
+            <button class="btn-generate" id="btn-generate">⚡ Generate Prompt</button>
+          </div>
+
+        </div><!-- /form-section -->
+      </div><!-- /input-panel -->
+
+      <!-- ============ OUTPUT PANEL (RIGHT) ============ -->
+      <div class="panel output-panel">
+
+        <!-- ---- SINGLE PAGE VIEW ---- -->
+        <div id="view-single">
+          <div class="panel-header">
+            <span class="panel-title">📝 Output</span>
+          </div>
+
+          <!-- Tabs -->
+          <div class="output-tabs">
+            <button class="output-tab active" data-tab="stitch">Stitch Prompt</button>
+            <button class="output-tab" data-tab="designmd">DESIGN.md</button>
+          </div>
+
+          <!-- Output -->
+          <div class="output-content">
+            <div class="output-toolbar" id="output-area" style="display:none">
+              <div class="output-toolbar-left">
+                <span class="output-format-badge" id="output-format">STITCH PROMPT</span>
+                <span class="char-count" id="char-count">0 chars</span>
+              </div>
+              <div class="output-toolbar-actions">
+                <button class="btn-action" id="btn-copy">📋 Copy</button>
+                <button class="btn-action" id="btn-download">💾 Download</button>
+              </div>
+            </div>
+            <div class="output-body">
+              <div class="empty-state" id="empty-state">
+                <div class="empty-icon">⚡</div>
+                <div class="empty-title">Belum ada prompt</div>
+                <div class="empty-desc">Pilih konfigurasi di panel kiri, lalu klik "Generate Prompt" untuk membuat prompt Google Stitch</div>
+              </div>
+              <pre class="output-text" id="output-text" style="display:none"></pre>
+            </div>
+          </div>
+        </div><!-- /view-single -->
+
+        <!-- ---- MULTI-PAGE VIEW ---- -->
+        <div id="view-multi" style="display:none">
+
+          <!-- Pages Manager Header -->
+          <div class="panel-header">
+            <span class="panel-title">📑 Halaman Proyek</span>
+            <button class="btn-add-page" id="btn-add-page">+ Tambah Halaman</button>
+          </div>
+
+          <!-- Tip -->
+          <div class="multipage-tip-top">
+            💡 <strong>Page 1 = Master</strong> — design system penuh akan digenerate. Halaman berikutnya akan otomatis menggunakan Design Token yang sama.
+          </div>
+
+          <!-- Pages Grid -->
+          <div class="pages-grid" id="pages-list"></div>
+
+          <!-- Divider before generated output -->
+          <div class="mp-output-divider" id="mp-output-divider" style="display:none">
+            <span>📄 Generated Prompts</span>
+          </div>
+
+          <!-- Multi-Page Generated Output -->
+          <div class="multipage-output" id="multipage-output" style="display:none"></div>
+
+        </div><!-- /view-multi -->
+
+        <!-- History (shared) -->
+        <div class="history-section">
+          <div class="history-title">📂 Riwayat</div>
+          <div class="history-list" id="history-list"></div>
+        </div>
+
+      </div><!-- /output-panel -->
+
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
