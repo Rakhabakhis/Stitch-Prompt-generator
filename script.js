@@ -2,6 +2,143 @@
 // Google Stitch Prompt Generator — Engine
 // ============================================
 
+let currentLang = 'en';
+
+const UI_TRANSLATIONS = {
+    en: {
+        'app-title': 'Stitch Prompt Generator',
+        'app-subtitle': 'Generate optimized prompts for Google Stitch',
+        'panel-config': '⚙️ Configuration',
+        'btn-multipage': '📑 Multi-Page Flow',
+        'label-page-type': 'Page Type',
+        'label-industry': 'Industry',
+        'label-platform': 'Platform',
+        'label-concept': 'Design Concept',
+        'empty-palette': 'Select a design concept to see color palette recommendations',
+        'label-theme': 'Theme Colors',
+        'label-framework': 'Framework',
+        'label-typography': 'Typography',
+        'label-sections': 'Page Sections',
+        'btn-select-all': '✦ Select All',
+        'label-audience': 'Target Audience',
+        'placeholder-audience': 'e.g. Startup founders, Designers, Students...',
+        'label-cta': 'Primary CTA',
+        'placeholder-cta': 'e.g. Sign Up, Buy Now, Contact...',
+        'label-density': 'Content Density',
+        'label-animation': 'Animation Level',
+        'label-accessibility': 'Accessibility',
+        'label-tone': 'Prompt Instruction Tone',
+        'label-desc': 'Additional Description',
+        'placeholder-desc': 'Describe specific details you want... (e.g. for a fintech startup, dark theme with subtle animations)',
+        'label-score': '⚡ Prompt Quality',
+        'btn-generate': '⚡ Generate Prompt',
+        'panel-output': '📝 Output',
+        'btn-copy': '📋 Copy',
+        'btn-download': '💾 Download',
+        'empty-state-title': 'No prompt yet',
+        'empty-state-desc': 'Select configuration on the left panel, then click "Generate Prompt" to create a Google Stitch prompt',
+        'panel-pages': '📑 Project Pages',
+        'btn-add-page': '+ Add Page',
+        'multipage-tip': '💡 <strong>Page 1 = Master</strong> — full design system will be generated. Subsequent pages will automatically use the same Design Token.',
+        'panel-history': '📂 History'
+    },
+    id: {
+        'app-title': 'Stitch Prompt Generator',
+        'app-subtitle': 'Hasilkan prompt yang dioptimalkan untuk Google Stitch',
+        'panel-config': '⚙️ Konfigurasi',
+        'btn-multipage': '📑 Alur Multi-Halaman',
+        'label-page-type': 'Jenis Halaman',
+        'label-industry': 'Industri',
+        'label-platform': 'Platform',
+        'label-concept': 'Konsep Desain',
+        'empty-palette': 'Pilih konsep desain untuk melihat rekomendasi palet warna',
+        'label-theme': 'Tema Warna',
+        'label-framework': 'Kerangka Kerja (Framework)',
+        'label-typography': 'Tipografi',
+        'label-sections': 'Bagian Halaman (Sections)',
+        'btn-select-all': '✦ Pilih Semua',
+        'label-audience': 'Target Audiens',
+        'placeholder-audience': 'contoh: Pendiri startup, Desainer, Mahasiswa...',
+        'label-cta': 'CTA Utama',
+        'placeholder-cta': 'contoh: Daftar Sekarang, Beli, Kontak...',
+        'label-density': 'Kepadatan Konten',
+        'label-animation': 'Tingkat Animasi',
+        'label-accessibility': 'Aksesibilitas',
+        'label-tone': 'Gaya Instruksi Prompt',
+        'label-desc': 'Deskripsi Tambahan',
+        'placeholder-desc': 'Deskripsikan detail spesifik yang Anda inginkan... (contoh: untuk startup fintech, tema gelap dengan animasi halus)',
+        'label-score': '⚡ Kualitas Prompt',
+        'btn-generate': '⚡ Hasilkan Prompt',
+        'panel-output': '📝 Keluaran',
+        'btn-copy': '📋 Salin',
+        'btn-download': '💾 Unduh',
+        'empty-state-title': 'Belum ada prompt',
+        'empty-state-desc': 'Pilih konfigurasi di panel kiri, lalu klik "Hasilkan Prompt" untuk membuat prompt Google Stitch',
+        'panel-pages': '📑 Halaman Proyek',
+        'btn-add-page': '+ Tambah Halaman',
+        'multipage-tip': '💡 <strong>Halaman 1 = Master</strong> — sistem desain penuh akan dibuat. Halaman berikutnya akan otomatis menggunakan Token Desain yang sama.',
+        'panel-history': '📂 Riwayat'
+    }
+};
+
+const SECTION_TRANSLATIONS = {
+    'navbar': { label: 'Navigasi', desc: 'Logo + Menu + CTA' },
+    'hero': { label: 'Bagian Hero', desc: 'Headline, sub-judul, CTA, visual' },
+    'social-proof': { label: 'Social Proof', desc: 'Logo klien/mitra' },
+    'features': { label: 'Fitur / Manfaat', desc: 'Grid fitur 3 kolom' },
+    'how-it-works': { label: 'Cara Kerja', desc: 'Proses langkah bernomor' },
+    'pricing': { label: 'Harga / Paket', desc: 'Kartu harga 3 tier' },
+    'testimonials': { label: 'Testimoni', desc: 'Kartu kutipan pelanggan' },
+    'faq': { label: 'Tanya Jawab (FAQ)', desc: 'Akordeon Q&A' },
+    'cta-banner': { label: 'Banner CTA', desc: 'Background + headline + tombol' },
+    'footer': { label: 'Footer', desc: 'Tautan, media sosial, hak cipta' },
+    'hero-intro': { label: 'Perkenalan', desc: 'Nama, tagline, foto, CTA' },
+    'about-me': { label: 'Tentang Saya', desc: 'Bio, foto, nilai-nilai' },
+    'skills': { label: 'Keahlian', desc: 'Progress bar / grid ikon / tag' },
+    'experience': { label: 'Pengalaman', desc: 'Perusahaan, peran, tahun' },
+    'education': { label: 'Pendidikan', desc: 'Gelar, institusi, tahun' },
+    'projects': { label: 'Proyek / Karya', desc: 'Grid kartu dengan filter' },
+    'certifications': { label: 'Sertifikasi', desc: 'Badge & sertifikat' },
+    'contact': { label: 'Kontak', desc: 'Formulir / tautan sosial' },
+    'top-navbar': { label: 'Navigasi Atas', desc: 'Breadcrumb, notifikasi, profil' },
+    'sidebar-nav': { label: 'Navigasi Samping', desc: 'Menu navigasi lipat' },
+    'kpi-cards': { label: 'Kartu Ringkasan KPI', desc: 'Baris statistik (4 kartu)' },
+    'chart-area': { label: 'Area Grafik', desc: 'Grafik garis/batang/pie' },
+    'data-table': { label: 'Aktivitas / Tabel', desc: 'Tabel data dengan pagination' },
+    'quick-actions': { label: 'Aksi Cepat', desc: 'Grid tombol aksi' },
+    'notification-center': { label: 'Pusat Notifikasi', desc: 'Dropdown / panel notifikasi' },
+    'hero-banner': { label: 'Banner Utama', desc: 'Slider banner promo' },
+    'category-grid': { label: 'Grid Kategori', desc: 'Kartu kategori bergambar' },
+    'product-cards': { label: 'Kartu Produk', desc: 'Grid produk dengan filter' },
+    'flash-sale': { label: 'Flash Sale', desc: 'Hitung mundur + promo' },
+    'product-detail': { label: 'Detail Produk', desc: 'Gambar, harga, varian' },
+    'reviews': { label: 'Ulasan / Rating', desc: 'Rating bintang + ulasan' },
+    'related-products': { label: 'Produk Terkait', desc: 'Kartu geser horizontal' },
+    'featured-post': { label: 'Artikel Utama', desc: 'Artikel besar + ringkasan' },
+    'category-tabs': { label: 'Tab Kategori', desc: 'Navigasi topik' },
+    'article-grid': { label: 'Grid Artikel', desc: 'Kartu artikel (gambar, judul, tanggal)' },
+    'blog-sidebar': { label: 'Sidebar Blog', desc: 'Pencarian, artikel populer' },
+    'newsletter': { label: 'Buletin (Newsletter)', desc: 'Formulir berlangganan email' },
+    'login-form': { label: 'Formulir Login', desc: 'Email, password, tombol masuk' },
+    'register-form': { label: 'Formulir Daftar', desc: 'Buat akun, syarat & ketentuan' },
+    'social-auth': { label: 'Login Sosial', desc: 'Login Google/Apple/Github' },
+    'password-recovery': { label: 'Lupa Password', desc: 'Form reset kata sandi' },
+    'auth-banner': { label: 'Banner Samping', desc: 'Gambar/ilustrasi split layout' },
+    'pricing-tiers': { label: 'Paket Harga', desc: 'Kartu paket bulanan/tahunan' },
+    'feature-comparison': { label: 'Perbandingan Fitur', desc: 'Tabel ceklis matriks' },
+    'enterprise-cta': { label: 'Kontak Enterprise', desc: 'Tombol hubungi penjualan' },
+    'mission': { label: 'Misi & Visi', desc: 'Pernyataan nilai perusahaan' },
+    'team': { label: 'Tim Kami', desc: 'Profil anggota tim + foto' },
+    'stats': { label: 'Statistik', desc: 'Angka pencapaian besar' },
+    'contact-form': { label: 'Formulir Kontak', desc: 'Input nama, email, pesan' },
+    'office-locations': { label: 'Lokasi Kantor', desc: 'Peta & alamat' },
+    'status-bar': { label: 'Status Bar', desc: 'Baterai, sinyal, waktu (Mobile)' },
+    'app-header': { label: 'Header Aplikasi', desc: 'Judul layar, kembali, opsi' },
+    'feature-cards': { label: 'Kartu Fitur', desc: 'Grid fitur sentuh' },
+    'content-list': { label: 'Daftar Konten', desc: 'Daftar vertikal (chat, item)' },
+    'bottom-nav': { label: 'Navigasi Bawah', desc: 'Ikon menu utama (tab bar)' }
+};
+
 const PRESETS = {
     'saas-landing': {
         pageType: 'landing-page', platform: 'desktop', industry: 'tech-saas',
@@ -278,39 +415,39 @@ const PAGE_SECTIONS = {
 // Sub-configuration options for sections that have grids/cards
 const SECTION_SUB_OPTIONS = {
     layout: [
-        { value: '2-col', label: '2 Column' },
-        { value: '3-col', label: '3 Column' },
-        { value: '4-col', label: '4 Column' },
-        { value: 'masonry', label: 'Masonry' },
-        { value: 'bento', label: 'Bento Grid' },
-        { value: 'list', label: 'List View' }
+        { value: '2-col', label: '2 Column', idLabel: '2 Kolom' },
+        { value: '3-col', label: '3 Column', idLabel: '3 Kolom' },
+        { value: '4-col', label: '4 Column', idLabel: '4 Kolom' },
+        { value: 'masonry', label: 'Masonry', idLabel: 'Masonry' },
+        { value: 'bento', label: 'Bento Grid', idLabel: 'Grid Bento' },
+        { value: 'list', label: 'List View', idLabel: 'Daftar' }
     ],
     cardStyle: [
-        { value: 'flat', label: 'Flat' },
-        { value: 'elevated', label: 'Elevated' },
-        { value: 'glass', label: 'Glass' },
-        { value: 'bordered', label: 'Bordered' },
-        { value: 'image-top', label: 'Image Top' },
-        { value: 'horizontal', label: 'Horizontal' }
+        { value: 'flat', label: 'Flat', idLabel: 'Datar' },
+        { value: 'elevated', label: 'Elevated', idLabel: 'Terangkat' },
+        { value: 'glass', label: 'Glass', idLabel: 'Kaca' },
+        { value: 'bordered', label: 'Bordered', idLabel: 'Bergaris' },
+        { value: 'image-top', label: 'Image Top', idLabel: 'Gambar Atas' },
+        { value: 'horizontal', label: 'Horizontal', idLabel: 'Horizontal' }
     ],
     hoverEffect: [
-        { value: 'none', label: 'None' },
-        { value: 'lift', label: 'Lift' },
-        { value: 'zoom', label: 'Zoom' },
-        { value: 'overlay', label: 'Overlay' },
-        { value: 'glow', label: 'Glow' }
+        { value: 'none', label: 'None', idLabel: 'Tidak Ada' },
+        { value: 'lift', label: 'Lift', idLabel: 'Angkat' },
+        { value: 'zoom', label: 'Zoom', idLabel: 'Perbesar' },
+        { value: 'overlay', label: 'Overlay', idLabel: 'Tumpang Tindih' },
+        { value: 'glow', label: 'Glow', idLabel: 'Bercahaya' }
     ],
     imagePosition: [
-        { value: 'top', label: 'Top' },
-        { value: 'left', label: 'Left' },
-        { value: 'background', label: 'Background' },
-        { value: 'none', label: 'None' }
+        { value: 'top', label: 'Top', idLabel: 'Atas' },
+        { value: 'left', label: 'Left', idLabel: 'Kiri' },
+        { value: 'background', label: 'Background', idLabel: 'Latar' },
+        { value: 'none', label: 'None', idLabel: 'Tidak Ada' }
     ],
     aspectRatio: [
-        { value: 'auto', label: 'Auto' },
-        { value: 'square', label: 'Square (1:1)' },
-        { value: '4:3', label: '4:3' },
-        { value: '16:9', label: '16:9' }
+        { value: 'auto', label: 'Auto', idLabel: 'Auto' },
+        { value: 'square', label: 'Square (1:1)', idLabel: 'Persegi (1:1)' },
+        { value: '4:3', label: '4:3', idLabel: '4:3' },
+        { value: '16:9', label: '16:9', idLabel: '16:9' }
     ]
 };
 
@@ -699,31 +836,38 @@ function renderSections() {
         const isEnabled = state && state.enabled;
         const hasSubOptions = sec.hasGrid && isEnabled;
 
+        let secLabel = sec.label;
+        let secDesc = sec.desc;
+        if (currentLang === 'id' && SECTION_TRANSLATIONS[sec.id]) {
+            secLabel = SECTION_TRANSLATIONS[sec.id].label;
+            secDesc = SECTION_TRANSLATIONS[sec.id].desc;
+        }
+
         let subOptionsHtml = '';
         if (hasSubOptions) {
             subOptionsHtml = `
             <div class="section-sub-options" id="sub-${sec.id}">
                 <div class="sub-option-row">
-                    <span class="sub-label">Layout</span>
+                    <span class="sub-label">${currentLang === 'id' ? 'Tata Letak' : 'Layout'}</span>
                     <div class="sub-pills" data-section="${sec.id}" data-field="layout">
                         ${SECTION_SUB_OPTIONS.layout.map(opt =>
-                            `<button class="sub-pill ${state.layout === opt.value ? 'active' : ''}" data-value="${opt.value}">${opt.label}</button>`
+                            `<button class="sub-pill ${state.layout === opt.value ? 'active' : ''}" data-value="${opt.value}">${currentLang === 'id' ? opt.idLabel || opt.label : opt.label}</button>`
                         ).join('')}
                     </div>
                 </div>
                 <div class="sub-option-row">
-                    <span class="sub-label">Card Style</span>
+                    <span class="sub-label">${currentLang === 'id' ? 'Gaya Kartu' : 'Card Style'}</span>
                     <div class="sub-pills" data-section="${sec.id}" data-field="cardStyle">
                         ${SECTION_SUB_OPTIONS.cardStyle.map(opt =>
-                            `<button class="sub-pill ${state.cardStyle === opt.value ? 'active' : ''}" data-value="${opt.value}">${opt.label}</button>`
+                            `<button class="sub-pill ${state.cardStyle === opt.value ? 'active' : ''}" data-value="${opt.value}">${currentLang === 'id' ? opt.idLabel || opt.label : opt.label}</button>`
                         ).join('')}
                     </div>
                 </div>
                 <div class="sub-option-row">
-                    <span class="sub-label">Hover</span>
+                    <span class="sub-label">${currentLang === 'id' ? 'Efek Hover' : 'Hover'}</span>
                     <div class="sub-pills" data-section="${sec.id}" data-field="hover">
                         ${SECTION_SUB_OPTIONS.hoverEffect.map(opt =>
-                            `<button class="sub-pill ${state.hover === opt.value ? 'active' : ''}" data-value="${opt.value}">${opt.label}</button>`
+                            `<button class="sub-pill ${state.hover === opt.value ? 'active' : ''}" data-value="${opt.value}">${currentLang === 'id' ? opt.idLabel || opt.label : opt.label}</button>`
                         ).join('')}
                     </div>
                 </div>
@@ -738,8 +882,8 @@ function renderSections() {
                 </div>
                 <span class="section-icon">${sec.icon}</span>
                 <div class="section-info">
-                    <span class="section-name">${sec.label}</span>
-                    <span class="section-desc">${sec.desc}</span>
+                    <span class="section-name">${secLabel}</span>
+                    <span class="section-desc">${secDesc}</span>
                 </div>
                 ${sec.hasGrid ? '<span class="section-expand-icon">▾</span>' : ''}
             </div>
@@ -1742,3 +1886,46 @@ function showToast(message) {
     toast.classList.add('show', 'success');
     setTimeout(() => toast.classList.remove('show', 'success'), 2500);
 }
+
+// --- Translation Engine ---
+function updateUILanguage() {
+    const dict = UI_TRANSLATIONS[currentLang];
+    if (!dict) return;
+
+    // Update simple text nodes
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+            el.innerHTML = dict[key];
+        }
+    });
+
+    // Update placeholders
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) {
+            el.placeholder = dict[key];
+        }
+    });
+
+    // Update active state of toggle buttons
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === currentLang);
+    });
+
+    // Re-render sections since they contain translated text from PAGE_SECTIONS
+    // (Note: we need to ensure renderSections uses currentLang if we translate PAGE_SECTIONS)
+    renderSections();
+}
+
+document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+        currentLang = e.target.dataset.lang;
+        updateUILanguage();
+    });
+});
+
+// Run once on load
+document.addEventListener('DOMContentLoaded', () => {
+    updateUILanguage();
+});

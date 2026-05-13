@@ -130,6 +130,37 @@ body::before {
   box-shadow: var(--shadow-glow);
 }
 
+.language-toggle {
+  display: flex;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lang-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  padding: 4px 10px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.lang-btn:hover {
+  color: var(--text-primary);
+}
+
+.lang-btn.active {
+  background: var(--bg-surface);
+  color: var(--accent-purple-light);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
 .header-title {
   font-size: 1.1rem;
   font-weight: 700;
