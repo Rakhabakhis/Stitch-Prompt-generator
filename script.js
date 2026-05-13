@@ -657,13 +657,14 @@ let selectedTone = 'formal'; // 'formal' | 'creative' | 'technical'
 
 // --- Multi-Page State ---
 let multiPageMode = false;
-let pages = []; // Array of { id, name, pageType, description }
-let masterDesignToken = null; // Stores design token string from Master (Page 1)
-let activePageIndex = 0; // Currently active page tab in multi-page output
+let pages = []; // Array of { id, name, pageType, description, sections: {} }
+let masterDesignToken = null;
+let activePageIndex = 0; // For output tabs
+let activeEditPageId = null; // Currently selected page ID in left panel
 
 // --- Section State ---
-// { sectionId: { enabled: bool, layout: '3-col', cardStyle: 'elevated', hover: 'lift', imagePos: 'top', aspect: 'auto' } }
 let selectedSections = {};
+let singlePageSections = {}; // Backup of single page sections when entering multi-page mode
 
 // --- Enhanced Fields State ---
 let enhancedFields = {
@@ -1520,16 +1521,31 @@ function initMultiPage() {
                 document.getElementById('view-multi').style.display = 'block';
                 genBtn.textContent = '⚡ Generate All Pages';
                 genBtn.classList.add('btn-generate-all-mode');
+                
+                // Backup single page sections
+                singlePageSections = JSON.parse(JSON.stringify(selectedSections));
+                
                 if (pages.length === 0) addPage();
-                renderPagesManager();
+                
+                // Set active to first page
+                selectPage(pages[0].id);
             } else {
                 // Switch back to single view
                 document.getElementById('view-single').style.display = 'block';
                 document.getElementById('view-multi').style.display = 'none';
                 genBtn.textContent = '⚡ Generate Prompt';
                 genBtn.classList.remove('btn-generate-all-mode');
+                
+                // Restore single page sections
+                selectedSections = JSON.parse(JSON.stringify(singlePageSections));
+                renderSections();
+                
+                // Remove disabling classes
+                document.body.classList.remove('subpage-active');
+                
                 pages = [];
                 masterDesignToken = null;
+                activeEditPageId = null;
             }
         });
     }
@@ -1545,12 +1561,68 @@ function initMultiPage() {
 function addPage() {
     const pageIndex = pages.length + 1;
     const defaultTypes = ['landing-page', 'dashboard', 'login', 'pricing', 'about'];
+    const newPageType = defaultTypes[(pageIndex - 1) % defaultTypes.length];
+    const newId = Date.now();
+    
+    // Copy the default sections for this page type
+    const initialSections = {};
+    if (PAGE_SECTIONS[newPageType]) {
+        PAGE_SECTIONS[newPageType].forEach(sec => {
+            initialSections[sec.id] = { enabled: true, layout: '2-col', cardStyle: 'flat', hover: 'none' };
+        });
+    }
+
     pages.push({
-        id: Date.now(),
+        id: newId,
         name: `Page ${pageIndex}`,
-        pageType: defaultTypes[(pageIndex - 1) % defaultTypes.length],
-        description: ''
+        pageType: newPageType,
+        description: '',
+        sections: initialSections
     });
+    
+    return newId;
+}
+
+function selectPage(id) {
+    // Save current sections to previously active page
+    if (activeEditPageId) {
+        const prevPage = pages.find(p => p.id === activeEditPageId);
+        if (prevPage) {
+            prevPage.sections = JSON.parse(JSON.stringify(selectedSections));
+        }
+    }
+
+    activeEditPageId = id;
+    const targetPage = pages.find(p => p.id === id);
+    if (!targetPage) return;
+
+    // Load sections
+    selectedSections = JSON.parse(JSON.stringify(targetPage.sections || {}));
+    
+    // Update left panel Page Type dropdown
+    const pageTypeSelect = document.getElementById('page-type');
+    if (pageTypeSelect && targetPage.pageType) {
+        pageTypeSelect.value = targetPage.pageType;
+    }
+    
+    renderSections();
+    renderPagesManager();
+
+    // Disable global settings if not master
+    const isMaster = (pages[0].id === id);
+    if (isMaster) {
+        document.body.classList.remove('subpage-active');
+    } else {
+        document.body.classList.add('subpage-active');
+    }
+
+    // Switch the output tab to match the selected page if results exist
+    if (window._mpResults && window._mpResults.length > 0) {
+        const pageIndex = pages.findIndex(p => p.id === id);
+        if (pageIndex !== -1 && document.getElementById(`mp-panel-${pageIndex}`)) {
+            switchMpTab(pageIndex);
+        }
+    }
 }
 
 function renderPagesManager() {
@@ -1559,29 +1631,30 @@ function renderPagesManager() {
 
     list.innerHTML = pages.map((page, idx) => {
         const isMaster = idx === 0;
+        const isActive = page.id === activeEditPageId;
         const pageTypeOptions = Object.entries(PAGE_DESCRIPTIONS).map(([val, label]) =>
             `<option value="${val}" ${page.pageType === val ? 'selected' : ''}>${label}</option>`
         ).join('');
 
         return `
-        <div class="page-card ${isMaster ? 'page-card-master' : ''}" data-id="${page.id}">
+        <div class="page-card ${isMaster ? 'page-card-master' : ''} ${isActive ? 'active' : ''}" data-id="${page.id}" onclick="selectPage(${page.id})">
           <div class="page-card-header">
             <div class="page-card-badge">${isMaster ? '⭐ Master' : `Page ${idx + 1}`}</div>
             <div class="page-card-actions">
-              ${idx > 0 ? `<button class="page-card-delete" onclick="deletePage(${page.id})" title="Hapus halaman">✕</button>` : ''}
+              ${idx > 0 ? `<button class="page-card-delete" onclick="event.stopPropagation(); deletePage(${page.id})" title="Hapus halaman">✕</button>` : ''}
             </div>
           </div>
-          <div class="page-card-body">
+          <div class="page-card-body" onclick="event.stopPropagation()">
             <input class="page-name-input" type="text" value="${page.name}"
               placeholder="Nama halaman..."
               onchange="updatePageField(${page.id}, 'name', this.value)" />
-            <select class="page-type-select" onchange="updatePageField(${page.id}, 'pageType', this.value)">
+            <select class="page-type-select" onchange="updatePageField(${page.id}, 'pageType', this.value); if(activeEditPageId === ${page.id}) { document.getElementById('page-type').value = this.value; document.getElementById('page-type').dispatchEvent(new Event('change')); }">
               ${pageTypeOptions}
             </select>
             <textarea class="page-desc-input" placeholder="Deskripsi halaman ini (opsional)..."
               onchange="updatePageField(${page.id}, 'description', this.value)">${page.description}</textarea>
           </div>
-          ${isMaster ? '<div class="page-card-hint">Design system penuh akan digenerate dari halaman ini</div>' : '<div class="page-card-hint">Akan menggunakan design token yang sama dengan Master</div>'}
+          ${isMaster ? '<div class="page-card-hint">Design system penuh akan digenerate dari halaman ini</div>' : '<div class="page-card-hint">Akan menggunakan design token dari Master. Pilih Card ini untuk mengubah Sections-nya.</div>'}
         </div>`;
     }).join('');
 }
@@ -1596,8 +1669,16 @@ function deletePage(id) {
         showToast('⚠️ Minimal satu halaman diperlukan');
         return;
     }
+    
+    const isDeletingActive = (activeEditPageId === id);
     pages = pages.filter(p => p.id !== id);
-    renderPagesManager();
+    
+    if (isDeletingActive) {
+        selectPage(pages[0].id);
+    } else {
+        renderPagesManager();
+    }
+    
     showToast('🗑️ Halaman dihapus');
 }
 
@@ -1653,12 +1734,30 @@ function buildContinuationPrompt(pageData, masterData, pageIndex) {
     lines.push(masterDesignToken);
     lines.push('');
 
-    const recommended = PAGE_COMPONENT_RECOMMENDATIONS[pageData.pageType] || ['navbar', 'hero', 'footer'];
     lines.push('Layout & Components (top to bottom):');
-    recommended.forEach((comp, i) => {
-        const detail = COMPONENT_DETAILS[comp] || comp;
-        lines.push(`${i + 1}. ${detail}`);
-    });
+    
+    // Use the specific sections selected for this page, or fallback
+    const sectionsObj = pageData.sections || {};
+    const enabledSections = Object.keys(sectionsObj).filter(id => sectionsObj[id].enabled);
+    
+    if (enabledSections.length > 0) {
+        enabledSections.forEach((secId, i) => {
+            const detail = COMPONENT_DETAILS[secId] || secId;
+            const prefs = sectionsObj[secId];
+            const extra = [];
+            if (prefs.layout && prefs.layout !== 'auto') extra.push(`${prefs.layout} layout`);
+            if (prefs.cardStyle && prefs.cardStyle !== 'flat') extra.push(`${prefs.cardStyle} cards`);
+            if (prefs.hover && prefs.hover !== 'none') extra.push(`${prefs.hover} hover effect`);
+            const extraStr = extra.length > 0 ? ` (${extra.join(', ')})` : '';
+            lines.push(`${i + 1}. ${detail}${extraStr}`);
+        });
+    } else {
+        const recommended = PAGE_COMPONENT_RECOMMENDATIONS[pageData.pageType] || ['navbar', 'hero', 'footer'];
+        recommended.forEach((comp, i) => {
+            const detail = COMPONENT_DETAILS[comp] || comp;
+            lines.push(`${i + 1}. ${detail}`);
+        });
+    }
     lines.push('');
 
     lines.push('Constraints:');
@@ -1678,6 +1777,14 @@ function generateAllPages() {
         showToast('⚠️ Tambahkan halaman terlebih dahulu');
         return;
     }
+    
+    // Save current active page state before generating
+    if (activeEditPageId) {
+        const activePage = pages.find(p => p.id === activeEditPageId);
+        if (activePage) {
+            activePage.sections = JSON.parse(JSON.stringify(selectedSections));
+        }
+    }
 
     const masterFormData = getFormData();
     // Override pageType & description from page 0 (Master)
@@ -1685,8 +1792,12 @@ function generateAllPages() {
     masterFormData.pageType = masterPage.pageType;
     masterFormData.description = masterPage.description || masterFormData.description;
 
-    // Build master prompt
+    // Build master prompt using the Master page's sections
+    const tempSelectedSections = JSON.parse(JSON.stringify(selectedSections));
+    selectedSections = pages[0].sections || {};
     const masterPrompt = buildStitchPrompt(masterFormData);
+    selectedSections = tempSelectedSections; // restore
+
     masterDesignToken = buildDesignTokenBlock(masterFormData);
 
     const results = [{ name: masterPage.name || 'Master Page', prompt: masterPrompt }];
@@ -1704,11 +1815,13 @@ function generateAllPages() {
 }
 
 function renderMultiPageOutput(results) {
+    const pagesList = document.getElementById('pages-list');
     const multiOutputEl = document.getElementById('multipage-output');
     const divider = document.getElementById('mp-output-divider');
 
+    if (pagesList) pagesList.style.display = 'grid';
     multiOutputEl.style.display = 'block';
-    if (divider) divider.style.display = 'flex';
+    if (divider) divider.style.display = 'flex'; // Show divider between page list and output
     activePageIndex = 0;
 
     const tabsHtml = results.map((r, i) =>
@@ -1739,9 +1852,13 @@ function renderMultiPageOutput(results) {
 
     // Store results globally for download
     window._mpResults = results;
+}
 
-    // Scroll to output
-    multiOutputEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+function closeMultiPageOutput() {
+    const pagesList = document.getElementById('pages-list');
+    const multiOutputEl = document.getElementById('multipage-output');
+    if (pagesList) pagesList.style.display = 'grid';
+    if (multiOutputEl) multiOutputEl.style.display = 'none';
 }
 
 function switchMpTab(index) {
@@ -1763,8 +1880,10 @@ function downloadMpPanel(index, name) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${name || 'page-' + (index + 1)}-stitch-prompt.txt`;
+    a.download = `${name || 'page-' + (index + 1)}-stitch-prompt.md`;
+    document.body.appendChild(a);
     a.click();
+    document.body.removeChild(a);
     URL.revokeObjectURL(url);
     showToast(`💾 Downloaded: ${name}`);
 }
@@ -1832,13 +1951,15 @@ async function copyToClipboard() {
 
 function downloadFile() {
     if (!currentOutput) return;
-    const ext = outputMode === 'designmd' ? 'DESIGN.md' : 'stitch-prompt.txt';
+    const ext = outputMode === 'designmd' ? 'DESIGN.md' : 'stitch-prompt.md';
     const blob = new Blob([currentOutput], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
     a.download = ext;
+    document.body.appendChild(a);
     a.click();
+    document.body.removeChild(a);
     URL.revokeObjectURL(url);
     showToast('💾 Downloaded!');
 }

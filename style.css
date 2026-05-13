@@ -1748,6 +1748,33 @@ textarea {
 .multipage-tip strong { color: var(--accent-teal); }
 
 /* --- Multi-Page Output Tabs (renderMultiPageOutput) --- */
+.mp-back-nav {
+  padding: 12px 16px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.btn-mp-back {
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  border-radius: var(--radius-md);
+  font-size: 0.8rem;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn-mp-back:hover {
+  background: rgba(108, 92, 231, 0.1);
+  border-color: rgba(108, 92, 231, 0.4);
+  color: var(--accent-purple-light);
+}
+
 .mp-tabs {
   display: flex;
   gap: 4px;
@@ -1831,6 +1858,22 @@ textarea {
 }
 
 /* --- Page Card Variants (renderPagesManager) --- */
+.page-card {
+  cursor: pointer;
+  border: 1px solid var(--border-color);
+  transition: all var(--transition-base);
+}
+
+.page-card:hover {
+  border-color: rgba(108, 92, 231, 0.4);
+}
+
+.page-card.active {
+  border-color: var(--accent-purple);
+  box-shadow: 0 0 0 1px var(--accent-purple), 0 4px 15px rgba(108, 92, 231, 0.15);
+  background: rgba(108, 92, 231, 0.04);
+}
+
 .page-card-master {
   border-color: rgba(108, 92, 231, 0.4) !important;
   background: rgba(108, 92, 231, 0.06) !important;
@@ -1903,6 +1946,60 @@ textarea {
   flex-direction: column;
   gap: 6px;
   padding: 10px 12px;
+}
+
+/* --- Subpage Active Overlay --- */
+.subpage-active .disable-on-subpage {
+  opacity: 0.4;
+  pointer-events: none;
+  position: relative;
+  transition: opacity 0.3s;
+}
+
+.subpage-active .disable-on-subpage::after {
+  content: '🔒 Follows Master Page';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 10;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* --- Subpage Active Overlay --- */
+.subpage-active .disable-on-subpage {
+  opacity: 0.4;
+  pointer-events: none;
+  position: relative;
+  transition: opacity 0.3s;
+}
+
+.subpage-active .disable-on-subpage::after {
+  content: '🔒 Follows Master Page';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 10;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 /* --- How to Use Modal --- */
