@@ -20,9 +20,12 @@
           <div class="header-subtitle" data-i18n="app-subtitle">Generate optimized prompts for Google Stitch</div>
         </div>
       </div>
-      <div class="language-toggle" id="language-toggle">
-        <button class="lang-btn active" data-lang="en">EN</button>
-        <button class="lang-btn" data-lang="id">ID</button>
+      <div class="header-actions">
+        <button class="btn-how-to-use" id="btn-how-to-use" data-i18n="btn-how-to-use">📖 How to Use</button>
+        <div class="language-toggle" id="language-toggle">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="id">ID</button>
+        </div>
       </div>
     </header>
 
@@ -35,6 +38,8 @@
           <span class="panel-title" data-i18n="panel-config">⚙️ Configuration</span>
           <button class="btn-multipage-toggle" id="btn-multipage-toggle" data-i18n="btn-multipage">📑 Multi-Page Flow</button>
         </div>
+
+
 
         <!-- Presets -->
         <div class="presets-section">
@@ -381,6 +386,41 @@
       </div><!-- /output-panel -->
 
     </main>
+  </div>
+
+  <!-- Option 1: Modal How to Use -->
+  <div class="htu-modal-overlay" id="htu-modal">
+    <div class="htu-modal-content">
+      <div class="htu-modal-header">
+        <h3 data-i18n="htu-title">How to Use Stitch Prompt Generator</h3>
+        <button class="htu-modal-close" id="btn-close-modal">✕</button>
+      </div>
+      <div class="htu-modal-body">
+        <div class="htu-step">
+          <div class="htu-step-icon">1</div>
+          <p data-i18n="htu-step1">1. <strong>Choose Flow:</strong> Use <em>Single-Page</em> for standalone screens, or click <em>Multi-Page Flow</em> to generate a master design system with consistent tokens across multiple connected pages.</p>
+        </div>
+        <div class="htu-step">
+          <div class="htu-step-icon">2</div>
+          <p data-i18n="htu-step2">2. <strong>Set Configuration:</strong> Start with a Preset, or manually select your Page Type, Industry, and Platform context.</p>
+        </div>
+        <div class="htu-step">
+          <div class="htu-step-icon">3</div>
+          <p data-i18n="htu-step3">3. <strong>Design System & Sections:</strong> Pick visual concepts, color themes, and typography. Then, fine-tune the exact Page Sections (Navbar, Hero, Grid Layouts, etc.) you want included.</p>
+        </div>
+        <div class="htu-step">
+          <div class="htu-step-icon">4</div>
+          <p data-i18n="htu-step4">4. <strong>Generate Prompt:</strong> Click Generate to build your structured, highly-detailed prompt. A high <em>Prompt Quality Score</em> yields the best AI results.</p>
+        </div>
+        <div class="htu-step">
+          <div class="htu-step-icon">5</div>
+          <p data-i18n="htu-step5">5. <strong>Paste into Stitch:</strong> Copy the generated prompt from the Output panel and paste it directly into Google Stitch!</p>
+        </div>
+      </div>
+      <div class="htu-modal-footer">
+        <button class="btn-generate" id="btn-modal-got-it" data-i18n="htu-close">Got it!</button>
+      </div>
+    </div>
   </div>
 
   <!-- Toast -->

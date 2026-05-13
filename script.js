@@ -40,7 +40,15 @@ const UI_TRANSLATIONS = {
         'panel-pages': '📑 Project Pages',
         'btn-add-page': '+ Add Page',
         'multipage-tip': '💡 <strong>Page 1 = Master</strong> — full design system will be generated. Subsequent pages will automatically use the same Design Token.',
-        'panel-history': '📂 History'
+        'panel-history': '📂 History',
+        'btn-how-to-use': '📖 How to Use',
+        'htu-title': 'How to Use Stitch Prompt Generator',
+        'htu-step1': '<strong>Choose Flow:</strong> Use <em>Single-Page</em> for standalone screens, or click <em>Multi-Page Flow</em> to generate a master design system with consistent tokens across multiple connected pages.',
+        'htu-step2': '<strong>Set Configuration:</strong> Start with a Preset, or manually select your Page Type, Industry, and Platform context.',
+        'htu-step3': '<strong>Design System & Sections:</strong> Pick visual concepts, color themes, and typography. Then, fine-tune the exact Page Sections (Navbar, Hero, Grid Layouts, etc.) you want included.',
+        'htu-step4': '<strong>Generate Prompt:</strong> Click Generate to build your structured, highly-detailed prompt. A high <em>Prompt Quality Score</em> yields the best AI results.',
+        'htu-step5': '<strong>Paste into Stitch:</strong> Copy the generated prompt from the Output panel and paste it directly into Google Stitch!',
+        'htu-close': 'Got it!'
     },
     id: {
         'app-title': 'Stitch Prompt Generator',
@@ -77,7 +85,15 @@ const UI_TRANSLATIONS = {
         'panel-pages': '📑 Halaman Proyek',
         'btn-add-page': '+ Tambah Halaman',
         'multipage-tip': '💡 <strong>Halaman 1 = Master</strong> — sistem desain penuh akan dibuat. Halaman berikutnya akan otomatis menggunakan Token Desain yang sama.',
-        'panel-history': '📂 Riwayat'
+        'panel-history': '📂 Riwayat',
+        'btn-how-to-use': '📖 Cara Pakai',
+        'htu-title': 'Cara Menggunakan Stitch Prompt Generator',
+        'htu-step1': '<strong>Pilih Mode:</strong> Gunakan <em>Single-Page</em> untuk satu layar, atau klik <em>Alur Multi-Halaman</em> untuk membuat sistem desain master yang konsisten untuk beberapa halaman yang saling terhubung.',
+        'htu-step2': '<strong>Atur Konfigurasi:</strong> Mulai cepat dengan Preset, atau pilih Jenis Halaman, Industri, dan Platform secara manual.',
+        'htu-step3': '<strong>Desain & Bagian:</strong> Pilih konsep visual, tema warna, dan tipografi. Lalu sesuaikan Bagian Halaman spesifik (Navigasi, Hero, Tata Letak Grid, dsb) yang Anda inginkan.',
+        'htu-step4': '<strong>Hasilkan Prompt:</strong> Klik Hasilkan Prompt untuk membuat instruksi AI yang terstruktur dan detail. Pastikan <em>Kualitas Prompt</em> Anda tinggi untuk hasil terbaik.',
+        'htu-step5': '<strong>Tempel ke Stitch:</strong> Salin prompt dari panel Keluaran dan tempelkan langsung ke Google Stitch!',
+        'htu-close': 'Mengerti!'
     }
 };
 
@@ -670,6 +686,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initMultiPage();
     initSections();
     initEnhancedFields();
+    initHowToUse();
     renderHistory();
     updateColorRecommendations();
     updatePromptScore();
@@ -707,6 +724,30 @@ function initToggles() {
             });
         });
     });
+}
+
+function initHowToUse() {
+    // Option 1: Modal Logic
+    const btnModal = document.getElementById('btn-how-to-use');
+    const modal = document.getElementById('htu-modal');
+    const btnClose = document.getElementById('btn-close-modal');
+    const btnGotIt = document.getElementById('btn-modal-got-it');
+
+    if (btnModal && modal) {
+        btnModal.addEventListener('click', () => {
+            modal.classList.add('active');
+        });
+
+        const closeModal = () => modal.classList.remove('active');
+
+        if (btnClose) btnClose.addEventListener('click', closeModal);
+        if (btnGotIt) btnGotIt.addEventListener('click', closeModal);
+
+        // Close on clicking outside
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+    }
 }
 
 function initChips() {
@@ -851,24 +892,24 @@ function renderSections() {
                     <span class="sub-label">${currentLang === 'id' ? 'Tata Letak' : 'Layout'}</span>
                     <div class="sub-pills" data-section="${sec.id}" data-field="layout">
                         ${SECTION_SUB_OPTIONS.layout.map(opt =>
-                            `<button class="sub-pill ${state.layout === opt.value ? 'active' : ''}" data-value="${opt.value}">${currentLang === 'id' ? opt.idLabel || opt.label : opt.label}</button>`
-                        ).join('')}
+                `<button class="sub-pill ${state.layout === opt.value ? 'active' : ''}" data-value="${opt.value}">${currentLang === 'id' ? opt.idLabel || opt.label : opt.label}</button>`
+            ).join('')}
                     </div>
                 </div>
                 <div class="sub-option-row">
                     <span class="sub-label">${currentLang === 'id' ? 'Gaya Kartu' : 'Card Style'}</span>
                     <div class="sub-pills" data-section="${sec.id}" data-field="cardStyle">
                         ${SECTION_SUB_OPTIONS.cardStyle.map(opt =>
-                            `<button class="sub-pill ${state.cardStyle === opt.value ? 'active' : ''}" data-value="${opt.value}">${currentLang === 'id' ? opt.idLabel || opt.label : opt.label}</button>`
-                        ).join('')}
+                `<button class="sub-pill ${state.cardStyle === opt.value ? 'active' : ''}" data-value="${opt.value}">${currentLang === 'id' ? opt.idLabel || opt.label : opt.label}</button>`
+            ).join('')}
                     </div>
                 </div>
                 <div class="sub-option-row">
                     <span class="sub-label">${currentLang === 'id' ? 'Efek Hover' : 'Hover'}</span>
                     <div class="sub-pills" data-section="${sec.id}" data-field="hover">
                         ${SECTION_SUB_OPTIONS.hoverEffect.map(opt =>
-                            `<button class="sub-pill ${state.hover === opt.value ? 'active' : ''}" data-value="${opt.value}">${currentLang === 'id' ? opt.idLabel || opt.label : opt.label}</button>`
-                        ).join('')}
+                `<button class="sub-pill ${state.hover === opt.value ? 'active' : ''}" data-value="${opt.value}">${currentLang === 'id' ? opt.idLabel || opt.label : opt.label}</button>`
+            ).join('')}
                     </div>
                 </div>
             </div>`;
