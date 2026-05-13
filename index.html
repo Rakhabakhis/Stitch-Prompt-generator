@@ -40,6 +40,12 @@
             <button class="preset-btn" data-preset="portfolio">🎨 Portfolio</button>
             <button class="preset-btn" data-preset="dashboard">📊 Dashboard</button>
             <button class="preset-btn" data-preset="mobile-app">📱 Mobile App</button>
+            <button class="preset-btn" data-preset="dev-portfolio">👨‍💻 Dev Portfolio</button>
+            <button class="preset-btn" data-preset="designer-portfolio">🎨 Designer</button>
+            <button class="preset-btn" data-preset="company-profile">🏢 Company</button>
+            <button class="preset-btn" data-preset="fashion-ecommerce">👗 Fashion</button>
+            <button class="preset-btn" data-preset="saas-dashboard">📈 SaaS Dashboard</button>
+            <button class="preset-btn" data-preset="blog-magazine">📰 Blog/Magazine</button>
           </div>
         </div>
 
@@ -167,57 +173,83 @@
             <div class="form-group">
               <label class="form-label"><span class="emoji">🔤</span> Typography</label>
               <select id="typography">
-                <option value="sans-modern">Sans-serif Modern</option>
-                <option value="serif-classic">Serif Classic</option>
-                <option value="mono-tech">Monospace Tech</option>
-                <option value="mixed">Mixed</option>
+                <optgroup label="Sans-serif">
+                  <option value="inter-system">Inter + System — Clean & readable</option>
+                  <option value="plus-jakarta">Plus Jakarta Sans — Warm & approachable</option>
+                  <option value="dm-sans">DM Sans — Calm & neutral</option>
+                  <option value="manrope">Manrope — Modern & techy</option>
+                  <option value="poppins-inter">Poppins + Inter — Popular & clean</option>
+                  <option value="raleway-nunito">Raleway + Nunito — Balanced & versatile</option>
+                </optgroup>
+                <optgroup label="Display">
+                  <option value="outfit">Outfit — Bold & striking</option>
+                  <option value="space-grotesk">Space Grotesk — Techy & futuristic</option>
+                  <option value="sora">Sora — Spacious & premium</option>
+                </optgroup>
+                <optgroup label="Serif">
+                  <option value="playfair-georgia">Playfair Display + Georgia — Elegant</option>
+                  <option value="lora-merri">Lora + Merriweather — Classic & literary</option>
+                </optgroup>
+                <optgroup label="Mixed">
+                  <option value="outfit-lora">Outfit + Lora — Editorial contrast</option>
+                </optgroup>
+                <optgroup label="Monospace">
+                  <option value="space-mono">Space Mono — Developer aesthetic</option>
+                  <option value="jetbrains-mono">JetBrains Mono — Code-focused</option>
+                </optgroup>
               </select>
             </div>
           </div>
 
-          <!-- Components -->
+          <!-- Page Sections (context-aware, replaces generic components) -->
           <div class="form-group">
             <div class="comp-label-row">
-              <label class="form-label"><span class="emoji">🧩</span> Komponen UI</label>
-              <button class="btn-suggest" id="btn-suggest-components">✦ Auto-suggest</button>
+              <label class="form-label"><span class="emoji">🧩</span> Page Sections</label>
+              <button class="btn-suggest" id="btn-suggest-components">✦ Select All</button>
             </div>
-            <div class="checkbox-grid">
-              <div class="checkbox-item checked" data-value="navbar">
-                <span class="check-icon"></span> Navbar
-              </div>
-              <div class="checkbox-item checked" data-value="hero">
-                <span class="check-icon"></span> Hero Section
-              </div>
-              <div class="checkbox-item" data-value="features">
-                <span class="check-icon"></span> Features
-              </div>
-              <div class="checkbox-item" data-value="pricing">
-                <span class="check-icon"></span> Pricing
-              </div>
-              <div class="checkbox-item" data-value="cta">
-                <span class="check-icon"></span> CTA Section
-              </div>
-              <div class="checkbox-item checked" data-value="footer">
-                <span class="check-icon"></span> Footer
-              </div>
-              <div class="checkbox-item" data-value="card-grid">
-                <span class="check-icon"></span> Card Grid
-              </div>
-              <div class="checkbox-item" data-value="sidebar">
-                <span class="check-icon"></span> Sidebar
-              </div>
-              <div class="checkbox-item" data-value="form">
-                <span class="check-icon"></span> Form
-              </div>
-              <div class="checkbox-item" data-value="modal">
-                <span class="check-icon"></span> Modal
-              </div>
-              <div class="checkbox-item" data-value="chart">
-                <span class="check-icon"></span> Chart / Data
-              </div>
-              <div class="checkbox-item" data-value="testimonials">
-                <span class="check-icon"></span> Testimonials
-              </div>
+            <div class="sections-container" id="sections-container">
+              <!-- Dynamically rendered by renderSections() -->
+            </div>
+          </div>
+
+          <!-- Enhanced Fields -->
+          <div class="form-group">
+            <label class="form-label"><span class="emoji">🎯</span> Target Audience</label>
+            <input type="text" id="target-audience" placeholder="e.g. Startup founders, Designers, Students...">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label"><span class="emoji">🔘</span> Primary CTA</label>
+              <input type="text" id="primary-cta" placeholder="e.g. Sign Up, Buy Now, Contact...">
+            </div>
+            <div class="form-group">
+              <label class="form-label"><span class="emoji">📐</span> Content Density</label>
+              <select id="content-density">
+                <option value="minimal">Minimal — Generous whitespace</option>
+                <option value="balanced" selected>Balanced — Good spacing</option>
+                <option value="rich">Rich — Compact layout</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label"><span class="emoji">✨</span> Animation Level</label>
+              <select id="animation-level">
+                <option value="none">None</option>
+                <option value="subtle" selected>Subtle — Hover & fade</option>
+                <option value="moderate">Moderate — Scroll reveals</option>
+                <option value="rich">Rich — Parallax & complex</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label"><span class="emoji">♿</span> Accessibility</label>
+              <select id="accessibility-level">
+                <option value="standard" selected>Standard</option>
+                <option value="aa">WCAG 2.1 AA</option>
+                <option value="aaa">WCAG 2.1 AAA</option>
+              </select>
             </div>
           </div>
 

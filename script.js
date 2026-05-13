@@ -5,38 +5,91 @@
 const PRESETS = {
     'saas-landing': {
         pageType: 'landing-page', platform: 'desktop', industry: 'tech-saas',
-        concepts: ['minimalist', 'glassmorphism'], typography: 'sans-modern',
+        concepts: ['minimalist', 'glassmorphism'], typography: 'inter-system',
         framework: 'html-css', themePreset: 'midnight',
         components: ['navbar', 'hero', 'features', 'pricing', 'cta', 'footer'],
+        sections: { 'navbar': true, 'hero': true, 'social-proof': true, 'features': true, 'how-it-works': true, 'pricing': true, 'testimonials': true, 'faq': true, 'cta-banner': true, 'footer': true },
         description: 'Modern SaaS landing page with clear value proposition and conversion-focused layout'
     },
     'ecommerce-product': {
         pageType: 'e-commerce', platform: 'responsive', industry: 'e-commerce',
-        concepts: ['elegant', 'minimalist'], typography: 'sans-modern',
+        concepts: ['elegant', 'minimalist'], typography: 'plus-jakarta',
         framework: 'html-css', themePreset: 'snow',
         components: ['navbar', 'hero', 'card-grid', 'sidebar', 'footer'],
+        sections: { 'navbar': true, 'hero-banner': true, 'category-grid': true, 'product-cards': true, 'flash-sale': true, 'reviews': true, 'related-products': true, 'footer': true },
         description: 'E-commerce product listing with filters, product cards, and shopping cart integration'
     },
     'portfolio': {
         pageType: 'portfolio', platform: 'desktop', industry: 'creative',
-        concepts: ['minimalist', 'futuristic'], typography: 'mixed',
+        concepts: ['minimalist', 'futuristic'], typography: 'outfit-lora',
         framework: 'html-css', themePreset: 'aurora',
         components: ['navbar', 'hero', 'card-grid', 'cta', 'footer'],
+        sections: { 'navbar': true, 'hero-intro': true, 'about-me': true, 'skills': true, 'experience': true, 'projects': true, 'contact': true, 'footer': true },
         description: 'Creative portfolio showcasing projects with smooth animations and bold typography'
     },
     'dashboard': {
         pageType: 'dashboard', platform: 'desktop', industry: 'tech-saas',
-        concepts: ['corporate', 'minimalist'], typography: 'sans-modern',
+        concepts: ['corporate', 'minimalist'], typography: 'inter-system',
         framework: 'react', themePreset: 'midnight',
         components: ['navbar', 'sidebar', 'chart', 'card-grid', 'modal'],
+        sections: { 'top-navbar': true, 'sidebar-nav': true, 'kpi-cards': true, 'chart-area': true, 'data-table': true, 'quick-actions': true, 'notification-center': true },
         description: 'Admin dashboard with data visualization, tables, and real-time analytics widgets'
     },
     'mobile-app': {
         pageType: 'mobile-app', platform: 'mobile', industry: 'tech-saas',
-        concepts: ['playful', 'minimalist'], typography: 'sans-modern',
+        concepts: ['playful', 'minimalist'], typography: 'poppins-inter',
         framework: 'flutter', themePreset: 'sunset',
         components: ['navbar', 'hero', 'card-grid', 'form', 'cta'],
+        sections: { 'status-bar': true, 'app-header': true, 'hero': true, 'feature-cards': true, 'content-list': true, 'bottom-nav': true },
         description: 'Mobile app onboarding flow with engaging illustrations and smooth transitions'
+    },
+    'dev-portfolio': {
+        pageType: 'portfolio', platform: 'desktop', industry: 'tech-saas',
+        concepts: ['futuristic', 'minimalist'], typography: 'space-grotesk',
+        framework: 'html-css', themePreset: 'cyberpunk',
+        components: ['navbar', 'hero', 'card-grid', 'footer'],
+        sections: { 'navbar': true, 'hero-intro': true, 'skills': true, 'experience': true, 'projects': true, 'certifications': true, 'contact': true, 'footer': true },
+        description: 'Developer portfolio with terminal aesthetic, GitHub-style contributions, and tech stack showcase'
+    },
+    'designer-portfolio': {
+        pageType: 'portfolio', platform: 'desktop', industry: 'creative',
+        concepts: ['elegant', 'minimalist'], typography: 'outfit',
+        framework: 'html-css', themePreset: 'rosegold',
+        components: ['navbar', 'hero', 'card-grid', 'footer'],
+        sections: { 'navbar': true, 'hero-intro': true, 'about-me': true, 'projects': true, 'testimonials': true, 'contact': true, 'footer': true },
+        description: 'Designer portfolio with large image showcases, case studies, and elegant typography'
+    },
+    'company-profile': {
+        pageType: 'about', platform: 'responsive', industry: 'custom',
+        concepts: ['corporate', 'elegant'], typography: 'raleway-nunito',
+        framework: 'html-css', themePreset: 'navy',
+        components: ['navbar', 'hero', 'features', 'testimonials', 'footer'],
+        sections: { 'navbar': true, 'hero': true, 'mission': true, 'team': true, 'stats': true, 'testimonials': true, 'footer': true },
+        description: 'Professional company profile with team showcase, mission/vision, and achievement stats'
+    },
+    'fashion-ecommerce': {
+        pageType: 'e-commerce', platform: 'responsive', industry: 'e-commerce',
+        concepts: ['elegant', 'minimalist'], typography: 'playfair-georgia',
+        framework: 'html-css', themePreset: 'cream',
+        components: ['navbar', 'hero', 'card-grid', 'footer'],
+        sections: { 'navbar': true, 'hero-banner': true, 'category-grid': true, 'product-cards': true, 'flash-sale': true, 'related-products': true, 'footer': true },
+        description: 'Fashion e-commerce with editorial layout, large product photography, and luxurious feel'
+    },
+    'saas-dashboard': {
+        pageType: 'dashboard', platform: 'desktop', industry: 'tech-saas',
+        concepts: ['glassmorphism', 'minimalist'], typography: 'dm-sans',
+        framework: 'react', themePreset: 'ocean',
+        components: ['navbar', 'sidebar', 'chart', 'card-grid'],
+        sections: { 'top-navbar': true, 'sidebar-nav': true, 'kpi-cards': true, 'chart-area': true, 'data-table': true, 'quick-actions': true },
+        description: 'SaaS analytics dashboard with glass panels, real-time data, and interactive charts'
+    },
+    'blog-magazine': {
+        pageType: 'blog', platform: 'responsive', industry: 'creative',
+        concepts: ['elegant', 'minimalist'], typography: 'lora-merri',
+        framework: 'html-css', themePreset: 'snow',
+        components: ['navbar', 'hero', 'card-grid', 'footer'],
+        sections: { 'navbar': true, 'featured-post': true, 'category-tabs': true, 'article-grid': true, 'blog-sidebar': true, 'newsletter': true, 'footer': true },
+        description: 'Editorial blog/magazine with featured articles, category filtering, and reading-focused typography'
     }
 };
 
@@ -120,6 +173,212 @@ const PAGE_COMPONENT_RECOMMENDATIONS = {
     'custom': ['navbar', 'hero', 'footer']
 };
 
+// Context-aware page sections per page type
+const PAGE_SECTIONS = {
+    'landing-page': [
+        { id: 'navbar', label: 'Navbar', icon: '🧭', desc: 'Logo + nav + CTA', hasGrid: false },
+        { id: 'hero', label: 'Hero Section', icon: '🎯', desc: 'Headline, subtitle, CTA, visual', hasGrid: false },
+        { id: 'social-proof', label: 'Social Proof / Logos', icon: '🏢', desc: 'Client/partner logos row', hasGrid: true },
+        { id: 'features', label: 'Features / Benefits', icon: '✨', desc: '3-col grid of feature cards', hasGrid: true },
+        { id: 'how-it-works', label: 'How It Works', icon: '🔢', desc: 'Numbered steps process', hasGrid: true },
+        { id: 'pricing', label: 'Pricing', icon: '💰', desc: '3 tier pricing cards', hasGrid: true },
+        { id: 'testimonials', label: 'Testimonials / Reviews', icon: '💬', desc: 'Customer quote cards', hasGrid: true },
+        { id: 'faq', label: 'FAQ', icon: '❓', desc: 'Accordion Q&A', hasGrid: false },
+        { id: 'cta-banner', label: 'CTA Banner', icon: '📢', desc: 'Gradient bg + headline + button', hasGrid: false },
+        { id: 'footer', label: 'Footer', icon: '🏁', desc: 'Links, social, copyright', hasGrid: false }
+    ],
+    'portfolio': [
+        { id: 'navbar', label: 'Navbar', icon: '🧭', desc: 'Logo + nav + CTA', hasGrid: false },
+        { id: 'hero-intro', label: 'Hero / Intro', icon: '👋', desc: 'Name, tagline, photo, CTA', hasGrid: false },
+        { id: 'about-me', label: 'About Me', icon: '🙋', desc: 'Bio, photo, values', hasGrid: false },
+        { id: 'skills', label: 'Skills', icon: '🛠️', desc: 'Progress bar / icon grid / tag cloud', hasGrid: true },
+        { id: 'experience', label: 'Experience / Timeline', icon: '💼', desc: 'Company, role, year', hasGrid: false },
+        { id: 'education', label: 'Education', icon: '🎓', desc: 'Degree, institution, year', hasGrid: false },
+        { id: 'projects', label: 'Projects / Work', icon: '📂', desc: 'Card grid with filter category', hasGrid: true },
+        { id: 'testimonials', label: 'Testimonials', icon: '💬', desc: 'Recommendations', hasGrid: true },
+        { id: 'certifications', label: 'Certifications / Awards', icon: '🏆', desc: 'Badges & certificates', hasGrid: true },
+        { id: 'contact', label: 'Contact', icon: '📩', desc: 'Form / social links', hasGrid: false },
+        { id: 'footer', label: 'Footer', icon: '🏁', desc: 'Links, copyright', hasGrid: false }
+    ],
+    'dashboard': [
+        { id: 'top-navbar', label: 'Top Navbar', icon: '🧭', desc: 'Breadcrumb, notif, avatar', hasGrid: false },
+        { id: 'sidebar-nav', label: 'Sidebar Navigation', icon: '📋', desc: 'Collapsible nav menu', hasGrid: false },
+        { id: 'kpi-cards', label: 'KPI Summary Cards', icon: '📊', desc: 'Stats row (4 cards)', hasGrid: true },
+        { id: 'chart-area', label: 'Chart Area', icon: '📈', desc: 'Line/bar/pie charts', hasGrid: false },
+        { id: 'data-table', label: 'Recent Activity / Table', icon: '📑', desc: 'Data table with pagination', hasGrid: false },
+        { id: 'quick-actions', label: 'Quick Actions Panel', icon: '⚡', desc: 'Action buttons grid', hasGrid: true },
+        { id: 'notification-center', label: 'Notification Center', icon: '🔔', desc: 'Notification dropdown/panel', hasGrid: false }
+    ],
+    'e-commerce': [
+        { id: 'navbar', label: 'Navbar', icon: '🧭', desc: 'Cart, search, user', hasGrid: false },
+        { id: 'hero-banner', label: 'Hero / Banner', icon: '🎯', desc: 'Promo banner slider', hasGrid: false },
+        { id: 'category-grid', label: 'Category Grid', icon: '🗂️', desc: 'Category cards with images', hasGrid: true },
+        { id: 'product-cards', label: 'Product Cards Grid', icon: '🛍️', desc: 'Product grid with filter sidebar', hasGrid: true },
+        { id: 'flash-sale', label: 'Flash Sale / Promo', icon: '⏰', desc: 'Countdown + promo banner', hasGrid: false },
+        { id: 'product-detail', label: 'Product Detail', icon: '📦', desc: 'Image, price, variant, qty', hasGrid: false },
+        { id: 'reviews', label: 'Reviews / Ratings', icon: '⭐', desc: 'Star rating + review cards', hasGrid: true },
+        { id: 'related-products', label: 'Related Products', icon: '🔗', desc: 'Horizontal scroll cards', hasGrid: true },
+        { id: 'footer', label: 'Footer', icon: '🏁', desc: 'Links, payment icons', hasGrid: false }
+    ],
+    'blog': [
+        { id: 'navbar', label: 'Navbar', icon: '🧭', desc: 'Logo + nav + search', hasGrid: false },
+        { id: 'featured-post', label: 'Featured Post Hero', icon: '🌟', desc: 'Large featured article', hasGrid: false },
+        { id: 'category-tabs', label: 'Category Filter Tabs', icon: '🏷️', desc: 'Pill-style category filter', hasGrid: false },
+        { id: 'article-grid', label: 'Article Card Grid', icon: '📰', desc: 'Thumbnail, title, excerpt, meta', hasGrid: true },
+        { id: 'blog-sidebar', label: 'Sidebar', icon: '📋', desc: 'Popular posts, tags, search', hasGrid: false },
+        { id: 'article-detail', label: 'Article Detail View', icon: '📖', desc: 'Full content, TOC, share', hasGrid: false },
+        { id: 'comments', label: 'Comments Section', icon: '💬', desc: 'Threaded comments', hasGrid: false },
+        { id: 'newsletter', label: 'Newsletter CTA', icon: '📧', desc: 'Email signup form', hasGrid: false },
+        { id: 'footer', label: 'Footer', icon: '🏁', desc: 'Links, copyright', hasGrid: false }
+    ],
+    'login': [
+        { id: 'auth-form', label: 'Auth Form', icon: '🔐', desc: 'Login/register form', hasGrid: false },
+        { id: 'social-auth', label: 'Social Auth', icon: '🔗', desc: 'Google/GitHub/etc buttons', hasGrid: false }
+    ],
+    'pricing': [
+        { id: 'navbar', label: 'Navbar', icon: '🧭', desc: 'Logo + nav', hasGrid: false },
+        { id: 'pricing-header', label: 'Pricing Header', icon: '💰', desc: 'Title + toggle monthly/yearly', hasGrid: false },
+        { id: 'pricing-cards', label: 'Pricing Cards', icon: '💳', desc: '3-tier cards with features', hasGrid: true },
+        { id: 'comparison-table', label: 'Comparison Table', icon: '📊', desc: 'Feature comparison matrix', hasGrid: false },
+        { id: 'faq', label: 'FAQ', icon: '❓', desc: 'Pricing FAQ accordion', hasGrid: false },
+        { id: 'cta-banner', label: 'CTA Banner', icon: '📢', desc: 'Final conversion push', hasGrid: false },
+        { id: 'footer', label: 'Footer', icon: '🏁', desc: 'Links, copyright', hasGrid: false }
+    ],
+    'about': [
+        { id: 'navbar', label: 'Navbar', icon: '🧭', desc: 'Logo + nav', hasGrid: false },
+        { id: 'hero', label: 'Hero', icon: '🎯', desc: 'Company story headline', hasGrid: false },
+        { id: 'mission', label: 'Mission & Vision', icon: '🎯', desc: 'Values cards', hasGrid: true },
+        { id: 'team', label: 'Team', icon: '👥', desc: 'Team member cards', hasGrid: true },
+        { id: 'stats', label: 'Stats / Milestones', icon: '📊', desc: 'Counter numbers', hasGrid: true },
+        { id: 'testimonials', label: 'Testimonials', icon: '💬', desc: 'Client quotes', hasGrid: true },
+        { id: 'footer', label: 'Footer', icon: '🏁', desc: 'Links, copyright', hasGrid: false }
+    ],
+    'contact': [
+        { id: 'navbar', label: 'Navbar', icon: '🧭', desc: 'Logo + nav', hasGrid: false },
+        { id: 'contact-form', label: 'Contact Form', icon: '📝', desc: 'Name, email, message', hasGrid: false },
+        { id: 'contact-info', label: 'Contact Info', icon: '📍', desc: 'Address, phone, map', hasGrid: false },
+        { id: 'footer', label: 'Footer', icon: '🏁', desc: 'Links, copyright', hasGrid: false }
+    ],
+    'mobile-app': [
+        { id: 'status-bar', label: 'Status Bar', icon: '📱', desc: 'Time, battery, signal', hasGrid: false },
+        { id: 'app-header', label: 'App Header', icon: '🧭', desc: 'Title + actions', hasGrid: false },
+        { id: 'hero', label: 'Hero / Onboarding', icon: '🎯', desc: 'Illustration + CTA', hasGrid: false },
+        { id: 'feature-cards', label: 'Feature Cards', icon: '✨', desc: 'Swipeable cards', hasGrid: true },
+        { id: 'content-list', label: 'Content List', icon: '📋', desc: 'Scrollable list items', hasGrid: false },
+        { id: 'bottom-nav', label: 'Bottom Navigation', icon: '🧭', desc: 'Tab bar icons', hasGrid: false }
+    ],
+    'custom': [
+        { id: 'navbar', label: 'Navbar', icon: '🧭', desc: 'Navigation bar', hasGrid: false },
+        { id: 'hero', label: 'Hero Section', icon: '🎯', desc: 'Main hero area', hasGrid: false },
+        { id: 'content', label: 'Content Area', icon: '📄', desc: 'Main content', hasGrid: true },
+        { id: 'footer', label: 'Footer', icon: '🏁', desc: 'Footer area', hasGrid: false }
+    ]
+};
+
+// Sub-configuration options for sections that have grids/cards
+const SECTION_SUB_OPTIONS = {
+    layout: [
+        { value: '2-col', label: '2 Column' },
+        { value: '3-col', label: '3 Column' },
+        { value: '4-col', label: '4 Column' },
+        { value: 'masonry', label: 'Masonry' },
+        { value: 'bento', label: 'Bento Grid' },
+        { value: 'list', label: 'List View' }
+    ],
+    cardStyle: [
+        { value: 'flat', label: 'Flat' },
+        { value: 'elevated', label: 'Elevated' },
+        { value: 'glass', label: 'Glass' },
+        { value: 'bordered', label: 'Bordered' },
+        { value: 'image-top', label: 'Image Top' },
+        { value: 'horizontal', label: 'Horizontal' }
+    ],
+    hoverEffect: [
+        { value: 'none', label: 'None' },
+        { value: 'lift', label: 'Lift' },
+        { value: 'zoom', label: 'Zoom' },
+        { value: 'overlay', label: 'Overlay' },
+        { value: 'glow', label: 'Glow' }
+    ],
+    imagePosition: [
+        { value: 'top', label: 'Top' },
+        { value: 'left', label: 'Left' },
+        { value: 'background', label: 'Background' },
+        { value: 'none', label: 'None' }
+    ],
+    aspectRatio: [
+        { value: 'auto', label: 'Auto' },
+        { value: 'square', label: 'Square (1:1)' },
+        { value: '4:3', label: '4:3' },
+        { value: '16:9', label: '16:9' }
+    ]
+};
+
+// Section-specific rich prompt descriptions
+const SECTION_PROMPT_DETAILS = {
+    // Landing Page
+    'navbar': 'NAVIGATION BAR\n   - Logo on left, menu links center, primary CTA button on right\n   - Sticky on scroll with backdrop blur, subtle shadow on scroll\n   - Mobile: hamburger menu with slide-in drawer',
+    'hero': 'HERO SECTION\n   - Large headline (H1, bold), supporting subheading (H2, lighter)\n   - Primary CTA button (filled) + secondary CTA (outlined)\n   - Hero image/illustration on right (or full-bg)\n   - Subtle floating animation on visual elements',
+    'social-proof': 'SOCIAL PROOF / LOGOS\n   - "Trusted by" or "Used by" label\n   - Horizontal row of grayscale client/partner logos\n   - Auto-scroll marquee on smaller screens',
+    'features': 'FEATURES / BENEFITS SECTION\n   - Section heading with subtle accent underline\n   - Icon + title + description per card\n   - Hover: icon color shift + slight lift',
+    'how-it-works': 'HOW IT WORKS\n   - Numbered steps (1, 2, 3) with connecting line/arrow\n   - Each step: icon/illustration, title, brief description\n   - Alternating layout or horizontal timeline',
+    'pricing': 'PRICING SECTION\n   - Monthly/yearly toggle switch\n   - 3 tier cards: Basic, Pro (highlighted), Enterprise\n   - Each: plan name, price, feature list with check marks, CTA button\n   - Recommended plan: larger, accent border, badge',
+    'testimonials': 'TESTIMONIALS\n   - Customer quote in blockquote style\n   - Avatar circle, name, role/company\n   - Star rating (optional)\n   - Carousel/slider or grid layout',
+    'faq': 'FAQ SECTION\n   - Accordion style Q&A\n   - Click to expand/collapse with smooth animation\n   - Plus/minus or chevron icon toggle',
+    'cta-banner': 'CTA BANNER\n   - Gradient or accent-colored background\n   - Bold headline, supporting text, large CTA button\n   - Optional decorative shapes/patterns',
+    'footer': 'FOOTER\n   - Multi-column links layout (Product, Company, Resources, Legal)\n   - Social media icon links\n   - Copyright text, newsletter signup (optional)',
+    // Portfolio
+    'hero-intro': 'HERO / INTRO\n   - Name (large H1), professional tagline\n   - Profile photo (circle or rounded)\n   - CTA buttons: "View Work" + "Contact Me"\n   - Subtle particle or gradient animation',
+    'about-me': 'ABOUT ME\n   - Bio paragraph with personal photo\n   - Core values or interests as pill tags\n   - Professional summary with key highlights',
+    'skills': 'SKILLS SECTION\n   - Section heading: "Skills & Technologies"\n   - Display as: progress bars / icon grid with labels / tag cloud\n   - Group by category (Frontend, Backend, Tools)',
+    'experience': 'EXPERIENCE / TIMELINE\n   - Vertical timeline with alternating cards\n   - Each: company name, role, date range, brief description\n   - Timeline connector line with dots',
+    'education': 'EDUCATION\n   - Cards or timeline entries\n   - Each: degree, institution, year, brief details',
+    'projects': 'PROJECTS / WORK SECTION\n   - Section heading: "Featured Work" with subtle underline accent\n   - Category filter tabs (All, Web, Mobile, Design) — pill style\n   - Each project card: thumbnail, project title (H3, bold), tech stack tags (pill badges), brief description, hover → overlay with "View Project" CTA',
+    'certifications': 'CERTIFICATIONS / AWARDS\n   - Badge/card display\n   - Each: certificate name, issuer, date, badge icon',
+    'contact': 'CONTACT SECTION\n   - Contact form (name, email, message)\n   - Social media links (GitHub, LinkedIn, Twitter)\n   - Optional: email address, location',
+    // Dashboard
+    'top-navbar': 'TOP NAVBAR\n   - Breadcrumb navigation on left\n   - Search bar center\n   - Notifications bell (badge count), user avatar + dropdown on right',
+    'sidebar-nav': 'SIDEBAR NAVIGATION\n   - Collapsible sidebar (icon-only when collapsed)\n   - Navigation items with icons + labels\n   - Active item highlighted, hover effects\n   - Logo/brand at top, settings/logout at bottom',
+    'kpi-cards': 'KPI SUMMARY CARDS\n   - Row of 4 stat cards\n   - Each: metric label, large number, trend arrow (up/down), percentage change\n   - Subtle icon background, color-coded trends',
+    'chart-area': 'CHART AREA\n   - Line/bar/pie charts with legend\n   - Date range filter (7d, 30d, 90d, 1y)\n   - Interactive tooltips on hover\n   - Clean grid lines, smooth animations',
+    'data-table': 'DATA TABLE\n   - Table with sortable column headers\n   - Rows with alternating backgrounds\n   - Pagination controls\n   - Search/filter bar above table',
+    'quick-actions': 'QUICK ACTIONS PANEL\n   - Grid of action buttons/cards\n   - Each: icon + label\n   - Hover: background color shift',
+    'notification-center': 'NOTIFICATION CENTER\n   - Dropdown panel from bell icon\n   - List of notifications with timestamp\n   - Read/unread states, mark all read action',
+    // E-Commerce
+    'hero-banner': 'HERO / BANNER\n   - Full-width promotional banner slider\n   - Each slide: background image, headline, CTA button\n   - Auto-play with dot/arrow navigation',
+    'category-grid': 'CATEGORY GRID\n   - Cards with category image/icon + name\n   - Hover: subtle zoom on image',
+    'product-cards': 'PRODUCT CARDS GRID\n   - Product image, name, price, rating stars\n   - "Add to Cart" button or icon\n   - Wishlist heart icon, discount badge\n   - Filter sidebar: category, price range, rating',
+    'flash-sale': 'FLASH SALE / PROMO\n   - Countdown timer (days:hours:mins:secs)\n   - Promo banner with gradient bg\n   - Featured sale products horizontal scroll',
+    'product-detail': 'PRODUCT DETAIL\n   - Image gallery with thumbnails\n   - Product name, price (original + discounted), variant selector (color/size)\n   - Quantity selector, "Add to Cart" + "Buy Now" buttons\n   - Product description tabs (Details, Specs, Reviews)',
+    'reviews': 'REVIEWS / RATINGS\n   - Overall rating summary (avg stars + count)\n   - Individual review cards: avatar, name, stars, comment, date\n   - Helpful vote buttons',
+    'related-products': 'RELATED PRODUCTS\n   - Horizontal scrollable product cards\n   - "You might also like" heading',
+    // Blog
+    'featured-post': 'FEATURED POST HERO\n   - Large featured article with bg image\n   - Overlay: title, excerpt, author, date, read time\n   - CTA: "Read Article"',
+    'category-tabs': 'CATEGORY FILTER TABS\n   - Horizontal scrollable pill buttons\n   - All, Technology, Design, Business, etc.\n   - Active tab highlighted',
+    'article-grid': 'ARTICLE CARD GRID\n   - Thumbnail image (16:9), title (H3), excerpt (2 lines max)\n   - Meta: author avatar + name, date, read time\n   - Category tag badge',
+    'blog-sidebar': 'SIDEBAR\n   - Search input\n   - Popular posts list (thumbnail + title)\n   - Tags cloud (pill badges)\n   - Newsletter signup mini-form',
+    'article-detail': 'ARTICLE DETAIL VIEW\n   - Full article content with rich typography\n   - Table of contents (sticky sidebar)\n   - Share buttons (Twitter, LinkedIn, Copy link)\n   - Author bio card at bottom',
+    'comments': 'COMMENTS SECTION\n   - Threaded/nested comments\n   - Each: avatar, name, timestamp, comment text\n   - Reply button, like/upvote',
+    'newsletter': 'NEWSLETTER CTA\n   - "Subscribe to our newsletter" heading\n   - Email input + subscribe button\n   - Privacy note text',
+    // Others
+    'auth-form': 'AUTH FORM\n   - Centered card with logo\n   - Email + password inputs\n   - "Remember me" checkbox + "Forgot password" link\n   - Submit button, divider "or", social auth buttons',
+    'social-auth': 'SOCIAL AUTH\n   - "Continue with Google/GitHub/Apple" buttons\n   - Brand-colored icons\n   - Divider line between form and social',
+    'pricing-header': 'PRICING HEADER\n   - Page title: "Simple, transparent pricing"\n   - Monthly/Yearly toggle with savings badge',
+    'pricing-cards': 'PRICING CARDS\n   - 3 tier cards side by side\n   - Recommended plan highlighted (border, badge, shadow)\n   - Each: plan name, price, features list, CTA',
+    'comparison-table': 'COMPARISON TABLE\n   - Feature rows with check/cross per plan\n   - Sticky header with plan names\n   - Alternating row colors',
+    'mission': 'MISSION & VISION\n   - Cards or split section\n   - Icon + heading + description per value\n   - Clean, inspiring layout',
+    'team': 'TEAM SECTION\n   - Team member photo cards\n   - Name, role, social links\n   - Hover: slight zoom + social overlay',
+    'stats': 'STATS / MILESTONES\n   - Large animated counter numbers\n   - Label below each (Users, Projects, Awards, etc.)\n   - Accent-colored icons',
+    'contact-form': 'CONTACT FORM\n   - Full-width or split layout\n   - Name, email, subject, message fields\n   - Submit button with loading state',
+    'contact-info': 'CONTACT INFO\n   - Address with map embed\n   - Phone, email, business hours\n   - Social media links',
+    'status-bar': 'STATUS BAR\n   - Time, battery icon, signal strength\n   - Dark/light variant matching app theme',
+    'app-header': 'APP HEADER\n   - Screen title centered or left-aligned\n   - Back arrow (if inner screen), action icons right',
+    'feature-cards': 'FEATURE CARDS\n   - Horizontal swipeable cards\n   - Illustration + title + description\n   - Pagination dots below',
+    'content-list': 'CONTENT LIST\n   - Scrollable vertical list\n   - Each item: thumbnail, title, subtitle, right chevron\n   - Pull-to-refresh indicator',
+    'bottom-nav': 'BOTTOM NAVIGATION\n   - 4-5 tab icons with labels\n   - Active tab: filled icon + accent color\n   - Safe area padding for notch devices',
+    'content': 'CONTENT AREA\n   - Main content section\n   - Flexible layout based on needs'
+};
+
 // Tone modifiers for prompt output
 const TONE_MODIFIERS = {
     formal: {
@@ -182,11 +441,28 @@ const CONCEPT_DESCRIPTORS = {
 };
 
 const TYPO_MAP = {
-    'sans-modern': { heading: 'Inter', body: 'system sans-serif', desc: 'Modern sans-serif typography' },
-    'serif-classic': { heading: 'Playfair Display', body: 'Georgia, serif', desc: 'Classic serif typography' },
-    'mono-tech': { heading: 'JetBrains Mono', body: 'monospace', desc: 'Technical monospace typography' },
-    'mixed': { heading: 'Outfit (sans-serif)', body: 'Lora (serif)', desc: 'Mixed typography with sans-serif headings and serif body' }
+    'inter-system': { heading: 'Inter', body: 'system-ui, sans-serif', desc: 'Modern sans-serif — clean & readable', category: 'sans', scale: 'normal', weight: '700', lineHeight: '1.5' },
+    'plus-jakarta': { heading: 'Plus Jakarta Sans', body: 'Inter', desc: 'Friendly geometric sans — warm & approachable', category: 'sans', scale: 'normal', weight: '700', lineHeight: '1.5' },
+    'dm-sans': { heading: 'DM Sans', body: 'Inter', desc: 'Low-contrast geometric — calm & neutral', category: 'sans', scale: 'normal', weight: '700', lineHeight: '1.5' },
+    'manrope': { heading: 'Manrope', body: 'system-ui, sans-serif', desc: 'Semi-rounded sans — modern & techy', category: 'sans', scale: 'normal', weight: '800', lineHeight: '1.4' },
+    'outfit': { heading: 'Outfit', body: 'Inter', desc: 'Geometric display — bold & striking', category: 'sans', scale: 'display', weight: '800', lineHeight: '1.3' },
+    'space-grotesk': { heading: 'Space Grotesk', body: 'Inter', desc: 'Monospace-inspired sans — techy & futuristic', category: 'sans', scale: 'display', weight: '700', lineHeight: '1.4' },
+    'sora': { heading: 'Sora', body: 'Inter', desc: 'Geometric wide — spacious & premium', category: 'sans', scale: 'display', weight: '700', lineHeight: '1.4' },
+    'playfair-georgia': { heading: 'Playfair Display', body: 'Georgia, serif', desc: 'Classic serif pairing — elegant & editorial', category: 'serif', scale: 'normal', weight: '700', lineHeight: '1.4' },
+    'lora-merri': { heading: 'Lora', body: 'Merriweather, serif', desc: 'All-serif — classic & literary', category: 'serif', scale: 'normal', weight: '700', lineHeight: '1.6' },
+    'outfit-lora': { heading: 'Outfit', body: 'Lora', desc: 'Sans headings + serif body — editorial contrast', category: 'mixed', scale: 'normal', weight: '700', lineHeight: '1.6' },
+    'space-mono': { heading: 'Space Mono', body: 'JetBrains Mono', desc: 'Monospace — developer & terminal aesthetic', category: 'mono', scale: 'compact', weight: '700', lineHeight: '1.6' },
+    'jetbrains-mono': { heading: 'JetBrains Mono', body: 'monospace', desc: 'Technical mono — code-focused & precise', category: 'mono', scale: 'compact', weight: '700', lineHeight: '1.6' },
+    'raleway-nunito': { heading: 'Raleway', body: 'Nunito', desc: 'Elegant + friendly — balanced & versatile', category: 'sans', scale: 'normal', weight: '700', lineHeight: '1.5' },
+    'poppins-inter': { heading: 'Poppins', body: 'Inter', desc: 'Geometric + neutral — popular & clean', category: 'sans', scale: 'normal', weight: '600', lineHeight: '1.5' }
 };
+
+const FONT_SIZE_SCALES = {
+    compact: { h1: '36px', h2: '28px', h3: '22px', body: '14px', small: '12px' },
+    normal: { h1: '48px', h2: '36px', h3: '24px', body: '16px', small: '14px' },
+    display: { h1: '64px', h2: '42px', h3: '28px', body: '16px', small: '14px' }
+};
+
 
 const COMPONENT_DETAILS = {
     navbar: 'Navigation bar — logo on left, menu links center, CTA button on right, sticky on scroll',
@@ -232,6 +508,19 @@ let pages = []; // Array of { id, name, pageType, description }
 let masterDesignToken = null; // Stores design token string from Master (Page 1)
 let activePageIndex = 0; // Currently active page tab in multi-page output
 
+// --- Section State ---
+// { sectionId: { enabled: bool, layout: '3-col', cardStyle: 'elevated', hover: 'lift', imagePos: 'top', aspect: 'auto' } }
+let selectedSections = {};
+
+// --- Enhanced Fields State ---
+let enhancedFields = {
+    targetAudience: '',
+    primaryCTA: '',
+    contentDensity: 'balanced',   // minimal | balanced | rich
+    animationLevel: 'subtle',     // none | subtle | moderate | rich
+    accessibility: 'standard'     // standard | aa | aaa
+};
+
 // --- Init ---
 document.addEventListener('DOMContentLoaded', () => {
     initToggles();
@@ -242,9 +531,12 @@ document.addEventListener('DOMContentLoaded', () => {
     initToneSelector();
     initPageTypeRecommender();
     initMultiPage();
+    initSections();
+    initEnhancedFields();
     renderHistory();
     updateColorRecommendations();
     updatePromptScore();
+
 
     // btn-generate handles both single & multi mode (text/handler swapped by initMultiPage)
     document.getElementById('btn-generate').addEventListener('click', () => {
@@ -307,26 +599,183 @@ function initPageTypeRecommender() {
     const pageTypeEl = document.getElementById('page-type');
     if (pageTypeEl) {
         pageTypeEl.addEventListener('change', () => {
+            renderSections(); // Re-render sections when page type changes
             updatePromptScore();
         });
     }
     const suggestBtn = document.getElementById('btn-suggest-components');
     if (suggestBtn) {
-        suggestBtn.addEventListener('click', suggestComponents);
+        suggestBtn.addEventListener('click', suggestSections);
     }
 }
 
-function suggestComponents() {
+function suggestSections() {
     const pageType = document.getElementById('page-type').value;
-    const recommended = PAGE_COMPONENT_RECOMMENDATIONS[pageType] || [];
-    if (recommended.length === 0) return;
+    const sections = PAGE_SECTIONS[pageType] || [];
+    // Enable all sections for this page type
+    sections.forEach(sec => {
+        if (!selectedSections[sec.id]) {
+            selectedSections[sec.id] = { enabled: true, layout: '3-col', cardStyle: 'elevated', hover: 'lift', imagePos: 'top', aspect: 'auto' };
+        } else {
+            selectedSections[sec.id].enabled = true;
+        }
+    });
+    renderSections();
+    showToast('🧩 Semua section diaktifkan!');
+    updatePromptScore();
+}
 
-    document.querySelectorAll('.checkbox-item').forEach(item => {
-        const isRecommended = recommended.includes(item.dataset.value);
-        item.classList.toggle('checked', isRecommended);
+function initSections() {
+    const pageType = document.getElementById('page-type').value;
+    const sections = PAGE_SECTIONS[pageType] || [];
+    selectedSections = {};
+    // Default: enable first 3 sections
+    sections.forEach((sec, i) => {
+        selectedSections[sec.id] = {
+            enabled: i < 3,
+            layout: '3-col',
+            cardStyle: 'elevated',
+            hover: 'lift',
+            imagePos: 'top',
+            aspect: 'auto'
+        };
+    });
+    renderSections();
+}
+
+function initEnhancedFields() {
+    // Wire up enhanced field inputs if they exist
+    ['target-audience', 'primary-cta'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+            el.addEventListener('input', (e) => {
+                const key = id === 'target-audience' ? 'targetAudience' : 'primaryCTA';
+                enhancedFields[key] = e.target.value;
+                updatePromptScore();
+            });
+        }
+    });
+    ['content-density', 'animation-level', 'accessibility-level'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+            el.addEventListener('change', (e) => {
+                const keyMap = { 'content-density': 'contentDensity', 'animation-level': 'animationLevel', 'accessibility-level': 'accessibility' };
+                enhancedFields[keyMap[id]] = e.target.value;
+                updatePromptScore();
+            });
+        }
+    });
+}
+
+function renderSections() {
+    const container = document.getElementById('sections-container');
+    if (!container) return;
+
+    const pageType = document.getElementById('page-type').value;
+    const sections = PAGE_SECTIONS[pageType] || [];
+
+    // Reset sections that don't belong to current page type
+    const validIds = new Set(sections.map(s => s.id));
+    Object.keys(selectedSections).forEach(key => {
+        if (!validIds.has(key)) delete selectedSections[key];
     });
 
-    showToast('🧩 Komponen direkomendasikan!');
+    // Ensure all current page type sections have state
+    sections.forEach((sec, i) => {
+        if (!selectedSections[sec.id]) {
+            selectedSections[sec.id] = {
+                enabled: i < 3,
+                layout: '3-col',
+                cardStyle: 'elevated',
+                hover: 'lift',
+                imagePos: 'top',
+                aspect: 'auto'
+            };
+        }
+    });
+
+    container.innerHTML = sections.map(sec => {
+        const state = selectedSections[sec.id];
+        const isEnabled = state && state.enabled;
+        const hasSubOptions = sec.hasGrid && isEnabled;
+
+        let subOptionsHtml = '';
+        if (hasSubOptions) {
+            subOptionsHtml = `
+            <div class="section-sub-options" id="sub-${sec.id}">
+                <div class="sub-option-row">
+                    <span class="sub-label">Layout</span>
+                    <div class="sub-pills" data-section="${sec.id}" data-field="layout">
+                        ${SECTION_SUB_OPTIONS.layout.map(opt =>
+                            `<button class="sub-pill ${state.layout === opt.value ? 'active' : ''}" data-value="${opt.value}">${opt.label}</button>`
+                        ).join('')}
+                    </div>
+                </div>
+                <div class="sub-option-row">
+                    <span class="sub-label">Card Style</span>
+                    <div class="sub-pills" data-section="${sec.id}" data-field="cardStyle">
+                        ${SECTION_SUB_OPTIONS.cardStyle.map(opt =>
+                            `<button class="sub-pill ${state.cardStyle === opt.value ? 'active' : ''}" data-value="${opt.value}">${opt.label}</button>`
+                        ).join('')}
+                    </div>
+                </div>
+                <div class="sub-option-row">
+                    <span class="sub-label">Hover</span>
+                    <div class="sub-pills" data-section="${sec.id}" data-field="hover">
+                        ${SECTION_SUB_OPTIONS.hoverEffect.map(opt =>
+                            `<button class="sub-pill ${state.hover === opt.value ? 'active' : ''}" data-value="${opt.value}">${opt.label}</button>`
+                        ).join('')}
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        return `
+        <div class="section-item ${isEnabled ? 'enabled' : ''}" data-section-id="${sec.id}">
+            <div class="section-header" onclick="toggleSection('${sec.id}')">
+                <div class="section-check">
+                    <span class="section-check-icon"></span>
+                </div>
+                <span class="section-icon">${sec.icon}</span>
+                <div class="section-info">
+                    <span class="section-name">${sec.label}</span>
+                    <span class="section-desc">${sec.desc}</span>
+                </div>
+                ${sec.hasGrid ? '<span class="section-expand-icon">▾</span>' : ''}
+            </div>
+            ${subOptionsHtml}
+        </div>`;
+    }).join('');
+
+    // Attach sub-pill click handlers
+    container.querySelectorAll('.sub-pill').forEach(pill => {
+        pill.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const pillGroup = pill.closest('.sub-pills');
+            const sectionId = pillGroup.dataset.section;
+            const field = pillGroup.dataset.field;
+            const value = pill.dataset.value;
+
+            // Update state
+            if (selectedSections[sectionId]) {
+                selectedSections[sectionId][field] = value;
+            }
+
+            // Update UI
+            pillGroup.querySelectorAll('.sub-pill').forEach(p => p.classList.remove('active'));
+            pill.classList.add('active');
+            updatePromptScore();
+        });
+    });
+}
+
+function toggleSection(sectionId) {
+    if (!selectedSections[sectionId]) {
+        selectedSections[sectionId] = { enabled: true, layout: '3-col', cardStyle: 'elevated', hover: 'lift', imagePos: 'top', aspect: 'auto' };
+    } else {
+        selectedSections[sectionId].enabled = !selectedSections[sectionId].enabled;
+    }
+    renderSections();
     updatePromptScore();
 }
 
@@ -403,6 +852,23 @@ function applyPreset(presetKey) {
     // Description
     document.getElementById('extra-desc').value = preset.description;
 
+    // Sections (new)
+    if (preset.sections) {
+        const pageSections = PAGE_SECTIONS[preset.pageType] || [];
+        selectedSections = {};
+        pageSections.forEach(sec => {
+            selectedSections[sec.id] = {
+                enabled: !!preset.sections[sec.id],
+                layout: '3-col',
+                cardStyle: 'elevated',
+                hover: 'lift',
+                imagePos: 'top',
+                aspect: 'auto'
+            };
+        });
+        renderSections();
+    }
+
     showToast('✨ Preset applied!');
     updateColorRecommendations();
     updatePromptScore();
@@ -414,8 +880,18 @@ function getFormData() {
     const concepts = [...document.querySelectorAll('.chip[data-group="concept"].selected')].map(c => c.dataset.value);
     const components = [...document.querySelectorAll('.checkbox-item.checked')].map(c => c.dataset.value);
 
+    // Gather enabled sections with their sub-config
+    const pageType = document.getElementById('page-type').value;
+    const pageSections = PAGE_SECTIONS[pageType] || [];
+    const enabledSections = pageSections
+        .filter(sec => selectedSections[sec.id] && selectedSections[sec.id].enabled)
+        .map(sec => ({
+            ...sec,
+            config: selectedSections[sec.id]
+        }));
+
     return {
-        pageType: document.getElementById('page-type').value,
+        pageType,
         platform: platform ? platform.dataset.value : 'desktop',
         industry: document.getElementById('industry').value,
         framework: document.getElementById('framework').value,
@@ -425,8 +901,15 @@ function getFormData() {
         colorAccent: document.getElementById('color-accent').value,
         concepts,
         components,
+        sections: enabledSections,
         tone: selectedTone,
-        description: document.getElementById('extra-desc').value.trim()
+        description: document.getElementById('extra-desc').value.trim(),
+        // Enhanced fields
+        targetAudience: enhancedFields.targetAudience,
+        primaryCTA: enhancedFields.primaryCTA,
+        contentDensity: enhancedFields.contentDensity,
+        animationLevel: enhancedFields.animationLevel,
+        accessibility: enhancedFields.accessibility
     };
 }
 
@@ -459,6 +942,15 @@ function buildStitchPrompt(data) {
     // Task
     const pageDesc = PAGE_DESCRIPTIONS[data.pageType] || 'Custom Page';
     lines.push(`${tone.instruction} a ${PLATFORM_SPECS[data.platform] ? data.platform : 'responsive'} ${pageDesc}${data.description ? ' — ' + data.description : ''}.`);
+
+    // Target Audience
+    if (data.targetAudience) {
+        lines.push(`Target audience: ${data.targetAudience}.`);
+    }
+    // Primary CTA
+    if (data.primaryCTA) {
+        lines.push(`Primary call-to-action: "${data.primaryCTA}".`);
+    }
     lines.push('');
 
     // Visual Style
@@ -468,9 +960,21 @@ function buildStitchPrompt(data) {
             if (CONCEPT_DESCRIPTORS[c]) lines.push(`- ${CONCEPT_DESCRIPTORS[c]}`);
         });
     }
-    const typo = TYPO_MAP[data.typography] || TYPO_MAP['sans-modern'];
-    lines.push(`- ${typo.desc}: ${typo.heading} for headings, ${typo.body} for body text`);
-    lines.push(`- Rounded corners, subtle shadows, smooth transitions and micro-animations`);
+    const typo = TYPO_MAP[data.typography] || Object.values(TYPO_MAP)[0];
+    const scale = FONT_SIZE_SCALES[typo.scale] || FONT_SIZE_SCALES['normal'];
+    lines.push(`- Typography: ${typo.heading} for headings (${typo.weight} weight), ${typo.body} for body text`);
+    lines.push(`- Font Sizes: H1=${scale.h1}, H2=${scale.h2}, H3=${scale.h3}, Body=${scale.body}, Small=${scale.small}`);
+    lines.push(`- Line Height: ${typo.lineHeight}`);
+
+    // Content Density
+    const densityMap = { minimal: 'Minimal layout with generous whitespace', balanced: 'Balanced content density with good spacing', rich: 'Information-rich layout with compact spacing' };
+    lines.push(`- Content Density: ${densityMap[data.contentDensity] || densityMap.balanced}`);
+
+    // Animation Level
+    const animMap = { none: 'No animations', subtle: 'Subtle micro-animations (hover, fade-in)', moderate: 'Moderate animations (scroll reveals, transitions)', rich: 'Rich animations (parallax, complex transitions, loading states)' };
+    lines.push(`- Animation: ${animMap[data.animationLevel] || animMap.subtle}`);
+
+    lines.push('- Rounded corners, subtle shadows, smooth transitions');
     lines.push('');
 
     // Colors
@@ -491,8 +995,33 @@ function buildStitchPrompt(data) {
     }
     lines.push('');
 
-    // Components
-    if (data.components.length > 0) {
+    // Sections (context-aware, rich output)
+    if (data.sections && data.sections.length > 0) {
+        lines.push('Layout & Sections (top to bottom):');
+        data.sections.forEach((sec, i) => {
+            const promptDetail = SECTION_PROMPT_DETAILS[sec.id];
+            if (promptDetail) {
+                lines.push(`${i + 1}. ${promptDetail}`);
+            } else {
+                lines.push(`${i + 1}. ${sec.label.toUpperCase()}\n   - ${sec.desc}`);
+            }
+
+            // Add sub-config details for grid sections
+            if (sec.hasGrid && sec.config) {
+                const cfg = sec.config;
+                const layoutLabel = SECTION_SUB_OPTIONS.layout.find(l => l.value === cfg.layout)?.label || cfg.layout;
+                const cardLabel = SECTION_SUB_OPTIONS.cardStyle.find(c => c.value === cfg.cardStyle)?.label || cfg.cardStyle;
+                const hoverLabel = SECTION_SUB_OPTIONS.hoverEffect.find(h => h.value === cfg.hover)?.label || cfg.hover;
+                lines.push(`   - Grid: ${layoutLabel} responsive layout`);
+                lines.push(`   - Card Style: ${cardLabel} cards`);
+                if (cfg.hover !== 'none') {
+                    lines.push(`   - Hover Effect: ${hoverLabel}`);
+                }
+            }
+            lines.push('');
+        });
+    } else if (data.components.length > 0) {
+        // Fallback to legacy components if no sections
         lines.push('Layout & Components (top to bottom):');
         data.components.forEach((comp, i) => {
             const detail = COMPONENT_DETAILS[comp] || comp;
@@ -505,7 +1034,11 @@ function buildStitchPrompt(data) {
     lines.push('Constraints:');
     lines.push(`- ${PLATFORM_SPECS[data.platform] || PLATFORM_SPECS['responsive']}`);
     lines.push('- Use smooth scroll animations and subtle hover transitions on interactive elements');
-    lines.push('- Follow WCAG 2.1 AA contrast guidelines for accessibility');
+
+    // Accessibility
+    const accessMap = { standard: 'WCAG 2.1 AA', aa: 'WCAG 2.1 AA', aaa: 'WCAG 2.1 AAA' };
+    lines.push(`- Follow ${accessMap[data.accessibility] || 'WCAG 2.1 AA'} contrast guidelines for accessibility`);
+
     lines.push(`- Output as ${FRAMEWORK_MAP[data.framework] || 'clean HTML/CSS'}`);
     lines.push('');
     lines.push(tone.closing);
@@ -516,7 +1049,8 @@ function buildStitchPrompt(data) {
 function buildDesignMd(data) {
     const lines = [];
     const pageDesc = PAGE_DESCRIPTIONS[data.pageType] || 'Custom Page';
-    const typo = TYPO_MAP[data.typography] || TYPO_MAP['sans-modern'];
+    const typo = TYPO_MAP[data.typography] || Object.values(TYPO_MAP)[0];
+    const scale = FONT_SIZE_SCALES[typo.scale] || FONT_SIZE_SCALES['normal'];
     const isLight = isLightColor(data.colorPrimary);
 
     lines.push(`# Design System — ${pageDesc}`);
@@ -542,11 +1076,12 @@ function buildDesignMd(data) {
     lines.push('## Typography');
     lines.push(`- Heading Font: ${typo.heading}`);
     lines.push(`- Body Font: ${typo.body}`);
-    lines.push('- H1: 48px / 700 weight');
-    lines.push('- H2: 36px / 600 weight');
-    lines.push('- H3: 24px / 600 weight');
-    lines.push('- Body: 16px / 400 weight');
-    lines.push('- Small: 14px / 400 weight');
+    lines.push(`- H1: ${scale.h1} / ${typo.weight} weight`);
+    lines.push(`- H2: ${scale.h2} / 600 weight`);
+    lines.push(`- H3: ${scale.h3} / 600 weight`);
+    lines.push(`- Body: ${scale.body} / 400 weight`);
+    lines.push(`- Small: ${scale.small} / 400 weight`);
+    lines.push(`- Line Height: ${typo.lineHeight}`);
     lines.push('');
 
     lines.push('## Spacing');
@@ -577,7 +1112,20 @@ function buildDesignMd(data) {
         lines.push('');
     }
 
-    if (data.components.length > 0) {
+    // Sections (rich)
+    if (data.sections && data.sections.length > 0) {
+        lines.push('## Sections');
+        data.sections.forEach(sec => {
+            lines.push(`### ${sec.label}`);
+            lines.push(`- ${sec.desc}`);
+            if (sec.hasGrid && sec.config) {
+                lines.push(`- Layout: ${sec.config.layout}`);
+                lines.push(`- Card Style: ${sec.config.cardStyle}`);
+                lines.push(`- Hover: ${sec.config.hover}`);
+            }
+            lines.push('');
+        });
+    } else if (data.components.length > 0) {
         lines.push('## Components');
         data.components.forEach(comp => {
             const detail = COMPONENT_DETAILS[comp] || comp;
@@ -671,44 +1219,51 @@ function updatePromptScore() {
     let score = 0;
     const maxScore = 100;
 
-    // Page type selected (not empty/custom) — 15pts
+    // Page type selected (not empty/custom) — 10pts
     const pageType = document.getElementById('page-type').value;
-    if (pageType && pageType !== 'custom') score += 15;
-    else if (pageType === 'custom') score += 8;
+    if (pageType && pageType !== 'custom') score += 10;
+    else if (pageType === 'custom') score += 5;
 
-    // Industry — 10pts
+    // Industry — 5pts
     const industry = document.getElementById('industry').value;
-    if (industry && industry !== 'custom') score += 10;
-    else if (industry === 'custom') score += 5;
+    if (industry && industry !== 'custom') score += 5;
 
-    // Platform selected — 10pts
+    // Platform selected — 5pts
     const platform = document.querySelector('#platform-toggle .toggle-btn.active');
-    if (platform) score += 10;
+    if (platform) score += 5;
 
-    // Concept selected — 15pts (more concepts = more detail)
+    // Concept selected — 10pts
     const concepts = document.querySelectorAll('.chip[data-group="concept"].selected');
-    if (concepts.length === 1) score += 10;
-    else if (concepts.length >= 2) score += 15;
+    if (concepts.length === 1) score += 7;
+    else if (concepts.length >= 2) score += 10;
 
-    // Components selected — 20pts
-    const components = document.querySelectorAll('.checkbox-item.checked');
-    if (components.length >= 5) score += 20;
-    else if (components.length >= 3) score += 14;
-    else if (components.length >= 1) score += 7;
+    // Sections enabled — 20pts (replaces components score)
+    const enabledSectionCount = Object.values(selectedSections).filter(s => s.enabled).length;
+    if (enabledSectionCount >= 6) score += 20;
+    else if (enabledSectionCount >= 4) score += 15;
+    else if (enabledSectionCount >= 2) score += 10;
+    else if (enabledSectionCount >= 1) score += 5;
 
-    // Description filled — 15pts
+    // Description filled — 10pts
     const desc = document.getElementById('extra-desc').value.trim();
-    if (desc.length > 50) score += 15;
-    else if (desc.length > 20) score += 10;
-    else if (desc.length > 0) score += 5;
+    if (desc.length > 50) score += 10;
+    else if (desc.length > 20) score += 7;
+    else if (desc.length > 0) score += 3;
 
-    // Framework — 10pts
+    // Framework — 5pts
     const framework = document.getElementById('framework').value;
-    if (framework && framework !== 'html-css') score += 10;
-    else if (framework === 'html-css') score += 7;
+    if (framework && framework !== 'html-css') score += 5;
+    else if (framework === 'html-css') score += 3;
 
     // Tone selected (non-default) — 5pts
     if (selectedTone && selectedTone !== 'formal') score += 5;
+
+    // Enhanced fields — up to 30pts total
+    if (enhancedFields.targetAudience && enhancedFields.targetAudience.trim().length > 3) score += 8;
+    if (enhancedFields.primaryCTA && enhancedFields.primaryCTA.trim().length > 2) score += 7;
+    if (enhancedFields.contentDensity && enhancedFields.contentDensity !== 'balanced') score += 5;
+    if (enhancedFields.animationLevel && enhancedFields.animationLevel !== 'subtle') score += 5;
+    if (enhancedFields.accessibility && enhancedFields.accessibility !== 'standard') score += 5;
 
     score = Math.min(score, maxScore);
     const pct = Math.round(score);
@@ -862,7 +1417,8 @@ function deletePage(id) {
 }
 
 function buildDesignTokenBlock(data) {
-    const typo = TYPO_MAP[data.typography] || TYPO_MAP['sans-modern'];
+    const typo = TYPO_MAP[data.typography] || Object.values(TYPO_MAP)[0];
+    const scale = FONT_SIZE_SCALES[typo.scale] || FONT_SIZE_SCALES['normal'];
     const isLight = isLightColor(data.colorPrimary);
     const lines = [];
 
@@ -876,9 +1432,9 @@ function buildDesignTokenBlock(data) {
     lines.push(`  Text Primary: ${isLight ? '#1a1a2e' : '#f0f0f5'}`);
     lines.push(`  Text Secondary: ${isLight ? '#636e72' : '#8a8a9a'}`);
     lines.push('TYPOGRAPHY:');
-    lines.push(`  Heading: ${typo.heading}`);
+    lines.push(`  Heading: ${typo.heading} (${typo.weight} weight)`);
     lines.push(`  Body: ${typo.body}`);
-    lines.push(`  H1: 48px/700  H2: 36px/600  H3: 24px/600  Body: 16px/400`);
+    lines.push(`  H1: ${scale.h1}/${typo.weight}  H2: ${scale.h2}/600  H3: ${scale.h3}/600  Body: ${scale.body}/400`);
     lines.push('SPACING:');
     lines.push('  Section Padding: 80px vertical, 24px horizontal');
     lines.push('  Container Max Width: 1200px');
